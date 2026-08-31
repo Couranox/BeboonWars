@@ -1,4 +1,4 @@
-// ==========================================
+﻿// ==========================================
 // KINGDOM STRATEGY PRO - GAME ENGINE
 // ==========================================
 // --- GAME CONFIGURATION ---
@@ -10,19 +10,22 @@ const WEAPONS = {
     "Spy":      { dmg: 10, cd: 1.0, range: 0.9, speedMod: 0.0, type: "melee", hpMod: -50, desc: "Spy (Mercenary, 100 Gold) [Sabotage, Disguise]" },
     "Assassin": { dmg: 50, cd: 2.0, range: 1.25, speedMod: 0.0, type: "melee", desc: "Assassin (Mercenary, 500 Gold) [Stealth, Climbs Walls]" },
     "RoyalKnight": { dmg: 25, cd: 1.0, range: 1.3, speedMod: 0.0, type: "melee", desc: "Royal Knight (Mercenary, 1777 Gold)" },
-    "Spear":    { dmg: 10, cd: 1.0, range: 2.1, speedMod: -0.10, type: "melee",  desc: "Spear (+2.1 Range, -10% Speed)" },
-    "Pike":     { dmg: 15, cd: 2.0, range: 3.1, speedMod: -0.20, type: "melee",  desc: "Pike (+3.1 Range, -20% Speed)" },
-    "Halberd":  { dmg: 19, cd: 1.5, range: 2.1, speedMod: -0.20, type: "melee",  desc: "Halberd (+2.1 Range, -20% Speed)" },
-    "Poleaxe":  { dmg: 30, cd: 1.5, range: 1.6, speedMod: -0.15, type: "melee", desc: "Poleaxe (+1.6 Range, -15% Speed)" },
+    "Spear":    { dmg: 10, cd: 0.8, range: 2.1, speedMod: -0.10, type: "melee", vsCav: 2, desc: "Spear (+2.1 Range, -10% Speed)" },
+    "Pike":     { dmg: 17, cd: 2.0, range: 3.1, speedMod: -0.20, type: "melee", vsCav: 3, desc: "Pike (+3.1 Range, -20% Speed)" },
+    "Halberd":  { dmg: 22, cd: 2.0, range: 2.1, speedMod: -0.20, type: "melee", vsCav: 2, armorPen: 3, desc: "Halberd (+2.1 Range, -20% Speed)" },
+    "Poleaxe":  { dmg: 30, cd: 1.5, range: 1.6, speedMod: -0.15, type: "melee", armorPen: 4, desc: "Poleaxe (+1.6 Range, -15% Speed)" },
     "Axe":      { dmg: 15, cd: 0.8,  range: 0.9, speedMod: 0.0,  type: "melee",  desc: "Battle Axe (Medium vs armor)" },
     "Sword":    { dmg: 10, cd: 0.4,  range: 1.25, speedMod: 0.0, type: "melee",  desc: "Broadsword (Very Fast, Weak vs armor)" },
-    "Mace":     { dmg: 24, cd: 1.5,  range: 0.9, speedMod: 0.0,  type: "melee",  desc: "Heavy Mace (High Dmg, Slow, Strong vs armor)" },
+    "Mace":     { dmg: 24, cd: 1.5,  range: 0.9, speedMod: 0.0,  type: "melee", armorPen: 5, desc: "Heavy Mace (High Dmg, Slow, Strong vs armor)" },
     "Short Bow":{ dmg: 9,  cd: 1.0, range: 25.0, speedMod: -0.10, type: "bow",    prepTime: 1.0, desc: "Short Bow (1s wind-up, 1s wind-down)" },
     "Longbow":  { dmg: 12, cd: 2.0, range: 35.0, speedMod: -0.15, type: "bow",    prepTime: 2.0, desc: "Longbow (2s wind-up, 2s wind-down)" },
-    "Crossbow": { dmg: 17, cd: 5.0, range: 30.0, speedMod: -0.20, type: "crossbow", reloadTime: 5.0, desc: "Crossbow (Needs 5s standstill after shot to reload)" },
+    "Crossbow": { dmg: 17, cd: 5.0, range: 30.0, speedMod: -0.20, type: "crossbow", armorPen: 8, reloadTime: 5.0, desc: "Crossbow (Needs 5s standstill after shot to reload)" },
     "Ballista": { dmg: 52, cd: 10.0, range: 50.0, speedMod: -0.50, type: "crossbow", reloadTime: 10.0, desc: "Ballista (10s reload, no dmg to stone)" },
     "Catapult": { dmg: 300, cd: 10.0, range: 50.0, speedMod: -0.50, type: "catapult", prepTime: 10.0, desc: "Catapult (10s prep, AOE, friendly fire)" },
-    "Trebuchet": { dmg: 510, cd: 15.0, range: 60.0, speedMod: -0.50, type: "catapult", prepTime: 15.0, desc: "Trebuchet (15s prep, High Arc, AOE)" }
+    "Trebuchet": { dmg: 510, cd: 15.0, range: 60.0, speedMod: -0.50, type: "catapult", prepTime: 15.0, desc: "Trebuchet (15s prep, High Arc, AOE)" },
+    "Mangonel": { dmg: 50, cd: 10.0, range: 45.0, speedMod: -0.50, type: "catapult", prepTime: 10.0, desc: "Mangonel (10s prep, throws 9 rocks)" },
+    "Dagger": { dmg: 15, cd: 0.8, range: 1.2, type: "melee", desc: "Assassin weapon, high burst" },
+    "Doppelsoldner": { dmg: 30, cd: 1.5, range: 1.6, speedMod: 0.0, type: "melee", desc: "Doppelsoldner (Mercenary, 1000 Gold) [AoE Attack]" }
 };
 const ARMORS = {
     "cloth":   { name: "Cloth",   dmgMod: 0, hpMod: 50,  speedMod: -0.10, armorMod: 1, color: 0xffffff },
@@ -45,36 +48,37 @@ const BASE_STATS = {
     king:    { maxHp: 500, speed: 2.0, armor: 5, radius: 0.4, height: 2.0, color: 0xffd700 }, // Gold armor King
     peasant: { maxHp: 50,  speed: 2.5, armor: 0, radius: 0.4, height: 1.2, color: 0x8d6e63 }, // Simple peasant
     soldier: { maxHp: 100, speed: 2.5, armor: 0, radius: 0.5, height: 1.6, color: 0x78909c }, // Trained soldier base
-    siege_shield:   { maxHp: 500, speed: 1.0, armor: 7, radius: 1.0, height: 2.0, color: 0x8b5a2b },
+    siege_shield: { maxHp: 300, speed: 1.0, armor: 7, radius: 0.5, height: 1.2, color: 0xcfd8dc },
     siege_ballista: { maxHp: 200, speed: 0.75, armor: 0, radius: 0.6, height: 1.5, color: 0x8b5a2b },
     siege_catapult: { maxHp: 200, speed: 0.75, armor: 0, radius: 1.0, height: 1.5, color: 0x8b5a2b },
+    siege_mangonel: { maxHp: 200, speed: 0.75, armor: 0, radius: 1.0, height: 1.5, color: 0x4a3219 },
     siege_trebuchet: { maxHp: 250, speed: 0.5, armor: 0, radius: 1.2, height: 2.5, color: 0x8b5a2b },
     tree:           { maxHp: 400, speed: 0, armor: 5, radius: 0.5, height: 3.2, color: 0x388e3c }
 };
 // Building configurations
 const BUILDING_TYPES = {
     keep:        { name: "Keep",         radius: 2.5, height: 6.0, color: 0x757575, maxHp: 2000, peasantCap: 10, cost: 0, goldCost: 0, armor: 9, material: "stone" },
-    house:       { name: "House",        radius: 1.5, height: 2.2, color: 0x8d6e63, maxHp: 300,  peasantCap: 10, cost: 10, goldCost: 0, armor: 5 },
+    house:       { name: "House",        radius: 1.5, height: 2.2, color: 0x8d6e63, maxHp: 300,  peasantCap: 10, cost: 10, goldCost: 0, armor: 4 },
     barracks:    { name: "Barracks",     radius: 2.0, height: 2.4, color: 0x9e9e9e, maxHp: 500,  peasantCap: 0,  cost: 10, goldCost: 0, armor: 9, material: "stone" },
-    mercenary_post:{ name: "Mercenary Post", radius: 2.0, height: 2.4, color: 0x4a148c, maxHp: 500, peasantCap: 0, cost: 20, goldCost: 0, armor: 5 },
-    farm:        { name: "Farm",         radius: 2.0, height: 1.5, color: 0x2e7d32, maxHp: 250,  peasantCap: 0,  cost: 10, goldCost: 0, armor: 5 },
-    woodcutter:  { name: "Woodcutter",   radius: 1.5, height: 2.0, color: 0x8d6e63, maxHp: 250,  peasantCap: 0,  cost: 5,  goldCost: 0, armor: 5 },
-    mine:        { name: "Mine",         radius: 2.0, height: 2.5, color: 0x455a64, maxHp: 300,  peasantCap: 0,  cost: 10, goldCost: 0, armor: 5 },
-    poleturner:  { name: "Poleturner",   radius: 1.5, height: 2.2, color: 0xa1887f, maxHp: 300,  peasantCap: 0,  cost: 10, goldCost: 100, armor: 5 },
-    gruntshop:   { name: "Gruntshop",    radius: 1.5, height: 2.2, color: 0x8d6e63, maxHp: 300,  peasantCap: 0,  cost: 20, goldCost: 100, armor: 5 },
-    blacksmith:  { name: "Blacksmith",   radius: 1.5, height: 2.6, color: 0x37474f, maxHp: 400,  peasantCap: 0,  cost: 20, goldCost: 200, armor: 5 },
-    fletcher:    { name: "Fletcher",     radius: 1.5, height: 2.0, color: 0x5d4037, maxHp: 250,  peasantCap: 0,  cost: 20, goldCost: 100, armor: 5 },
-    knightarms:  { name: "Knight Arms",  radius: 1.5, height: 2.5, color: 0x78909c, maxHp: 350,  peasantCap: 0,  cost: 20, goldCost: 200, armor: 5 },
-    tailor:      { name: "Tailor",       radius: 1.5, height: 2.0, color: 0xd7ccc8, maxHp: 250,  peasantCap: 0,  cost: 10, goldCost: 100, armor: 5 },
-    armorer:     { name: "Armorer",      radius: 1.5, height: 2.4, color: 0x4e342e, maxHp: 350,  peasantCap: 0,  cost: 20, goldCost: 200, armor: 5 },
-    stables:     { name: "Stables",      radius: 2.5, height: 2.5, color: 0x6d4c41, maxHp: 400,  peasantCap: 0,  cost: 20, goldCost: 10, armor: 5 },
-    market:      { name: "Market",       radius: 2.0, height: 2.5, color: 0xf57f17, maxHp: 300,  peasantCap: 0,  cost: 20, goldCost: 10, armor: 5 },
-    loadhouse:   { name: "Loadhouse",    radius: 2.5, height: 2.0, color: 0x5d4037, maxHp: 400,  peasantCap: 0,  cost: 20, goldCost: 0, armor: 5 },
-    siegeshop:   { name: "Siege Shop",   radius: 2.5, height: 2.5, color: 0x5d4037, maxHp: 500,  peasantCap: 0,  cost: 15, ironCost: 5, goldCost: 100, armor: 5 },
-    bakery:      { name: "Bakery",       radius: 1.5, height: 2.5, color: 0xffcc80, maxHp: 300,  peasantCap: 0,  cost: 20, goldCost: 0, armor: 5 },
-    brewery:     { name: "Brewery",      radius: 1.5, height: 2.5, color: 0x8d6e63, maxHp: 300,  peasantCap: 0,  cost: 20, goldCost: 100, armor: 5 },
-    carpenter:   { name: "Carpenter",    radius: 1.5, height: 2.5, color: 0x8b5a2b, maxHp: 300,  peasantCap: 0,  cost: 20, goldCost: 0, armor: 5 },
-    jeweler:     { name: "Jeweler",      radius: 1.5, height: 2.5, color: 0x9c27b0, maxHp: 300,  peasantCap: 0,  cost: 20, goldCost: 200, armor: 5 },
+    mercenary_post:{ name: "Mercenary Post", radius: 2.0, height: 2.4, color: 0x4a148c, maxHp: 500, peasantCap: 0, cost: 20, goldCost: 0, armor: 4 },
+    farm:        { name: "Farm",         radius: 2.0, height: 1.5, color: 0x2e7d32, maxHp: 250,  peasantCap: 0,  cost: 10, goldCost: 0, armor: 4 },
+    woodcutter:  { name: "Woodcutter",   radius: 1.5, height: 2.0, color: 0x8d6e63, maxHp: 250,  peasantCap: 0,  cost: 5,  goldCost: 0, armor: 4 },
+    mine:        { name: "Mine",         radius: 2.0, height: 2.5, color: 0x455a64, maxHp: 300,  peasantCap: 0,  cost: 10, goldCost: 0, armor: 4 },
+    poleturner:  { name: "Poleturner",   radius: 1.5, height: 2.2, color: 0xa1887f, maxHp: 300,  peasantCap: 0,  cost: 10, goldCost: 100, armor: 4 },
+    gruntshop:   { name: "Gruntshop",    radius: 1.5, height: 2.2, color: 0x8d6e63, maxHp: 300,  peasantCap: 0,  cost: 20, goldCost: 100, armor: 4 },
+    blacksmith:  { name: "Blacksmith",   radius: 1.5, height: 2.6, color: 0x37474f, maxHp: 400,  peasantCap: 0,  cost: 20, goldCost: 200, armor: 4 },
+    fletcher:    { name: "Fletcher",     radius: 1.5, height: 2.0, color: 0x5d4037, maxHp: 250,  peasantCap: 0,  cost: 20, goldCost: 100, armor: 4 },
+    knightarms:  { name: "Knight Arms",  radius: 1.5, height: 2.5, color: 0x78909c, maxHp: 350,  peasantCap: 0,  cost: 20, goldCost: 200, armor: 4 },
+    tailor:      { name: "Tailor",       radius: 1.5, height: 2.0, color: 0xd7ccc8, maxHp: 250,  peasantCap: 0,  cost: 10, goldCost: 100, armor: 4 },
+    armorer:     { name: "Armorer",      radius: 1.5, height: 2.4, color: 0x4e342e, maxHp: 350,  peasantCap: 0,  cost: 20, goldCost: 200, armor: 4 },
+    stables:     { name: "Stables",      radius: 2.5, height: 2.5, color: 0x6d4c41, maxHp: 400,  peasantCap: 0,  cost: 20, goldCost: 10, armor: 4 },
+    market:      { name: "Market",       radius: 2.0, height: 2.5, color: 0xf57f17, maxHp: 300,  peasantCap: 0,  cost: 20, goldCost: 10, armor: 4 },
+    loadhouse:   { name: "Loadhouse",    radius: 2.0, height: 2.0, color: 0x5d4037, maxHp: 400,  peasantCap: 0,  cost: 20, goldCost: 0, armor: 4 },
+    siegeshop:   { name: "Siege Shop",   radius: 2.5, height: 2.5, color: 0x5d4037, maxHp: 500,  peasantCap: 0,  cost: 15, ironCost: 5, goldCost: 100, armor: 4 },
+    bakery:      { name: "Bakery",       radius: 1.5, height: 2.5, color: 0xffcc80, maxHp: 300,  peasantCap: 0,  cost: 20, goldCost: 0, armor: 4 },
+    brewery:     { name: "Brewery",      radius: 1.5, height: 2.5, color: 0x8d6e63, maxHp: 300,  peasantCap: 0,  cost: 20, goldCost: 100, armor: 4 },
+    carpenter:   { name: "Carpenter",    radius: 1.5, height: 2.5, color: 0x8b5a2b, maxHp: 300,  peasantCap: 0,  cost: 20, goldCost: 0, armor: 4 },
+    jeweler:     { name: "Jeweler",      radius: 1.5, height: 2.5, color: 0x9c27b0, maxHp: 300,  peasantCap: 0,  cost: 20, goldCost: 200, armor: 4 },
     wall_column: { name: "Wall Segment", radius: 0.5, height: 1.0, color: 0x9e9e9e, maxHp: 100,  peasantCap: 0,  cost: 1,  goldCost: 0, armor: 9 },
     gatehouse:   { name: "Gatehouse",    radius: 0.5, height: 1.0, color: 0x757575, maxHp: 50,   peasantCap: 0,  cost: 2,  goldCost: 0, armor: 9 },
     tower:       { name: "Tower",        radius: 1.5, height: 1.0, color: 0x9e9e9e, maxHp: 100,  peasantCap: 0,  cost: 2,  goldCost: 0, armor: 9 }
@@ -132,10 +136,11 @@ const UNIT_GOLD_COSTS = {
 };
 // Siege Unit Training Costs
 const SIEGE_UNIT_COSTS = {
-    "Shield": { gold: 100, wood: 15, iron: 5, peasants: 1 },
-    "Ballista": { gold: 200, wood: 30, iron: 10, peasants: 2 },
-    "Catapult": { gold: 200, wood: 30, iron: 10, peasants: 2 },
-    "Trebuchet": { gold: 300, wood: 45, iron: 15, peasants: 3 }
+    "Shield": { gold: 150, wood: 15, iron: 5, peasants: 1 },
+    "Ballista": { gold: 300, wood: 30, iron: 10, peasants: 2 },
+    "Catapult": { gold: 300, wood: 30, iron: 10, peasants: 2 },
+    "Mangonel": { gold: 300, wood: 30, iron: 10, peasants: 2 },
+    "Trebuchet": { gold: 450, wood: 45, iron: 15, peasants: 3 }
 };
 // --- GAME ENGINE STATE ---
 window.onerror = function(message, source, lineno, colno, error) {
@@ -149,20 +154,62 @@ window.isPaused = false;
 
 // --- MUSIC SETUP ---
 let bgMusic = null;
-let currentTrack = null;
+let currentPlaylist = [];
+let currentPlaylistIndex = 0;
+let currentDifficulty = null;
 
 function startMusic() {
-    let track = gameDifficulty === 'hard' ? 'music/Crows Over the Fields (Hard Mode).mp3' : 'music/theme.mp3';
-    
+    let newPlaylist = [];
+    if (gameDifficulty === 'test') {
+        newPlaylist = ['music/Crows Over the Fields (Test Mode).mp3'];
+    } else if (gameDifficulty === 'easy') {
+        newPlaylist = [
+            'music/Crows Over the Fields (Easy Mode).mp3',
+            'music/Crows Over the Fields (Test Mode).mp3'
+        ];
+    } else if (gameDifficulty === 'medium') {
+        newPlaylist = [
+            'music/Crows Over the Fields (Medium1).mp3',
+            'music/Crows Over the Fields (Medium2).mp3',
+            'music/Crows Over the Fields (Easy Mode).mp3',
+            'music/Crows Over the Fields (Test Mode).mp3'
+        ];
+    } else if (gameDifficulty === 'hard') {
+        newPlaylist = [
+            'music/Crows Over the Fields (Hard Mode).mp3',
+            'music/Crows Over the Fields (Medium2).mp3',
+            'music/Crows Over the Fields (Medium1).mp3',
+            'music/Crows Over the Fields (Easy Mode).mp3',
+            'music/Crows Over the Fields (Test Mode).mp3'
+        ];
+    }
+
     if (!bgMusic) {
         bgMusic = new Audio();
-        bgMusic.loop = true;
+        bgMusic.addEventListener('ended', () => {
+            if (currentPlaylist.length > 1) {
+                currentPlaylistIndex = (currentPlaylistIndex + 1) % currentPlaylist.length;
+                bgMusic.src = currentPlaylist[currentPlaylistIndex];
+                bgMusic.play().catch(e => {});
+            }
+        });
+        bgMusic.addEventListener('error', () => {
+            if (currentPlaylist.length > 1) {
+                console.log("Track failed to load, skipping to next...");
+                currentPlaylistIndex = (currentPlaylistIndex + 1) % currentPlaylist.length;
+                bgMusic.src = currentPlaylist[currentPlaylistIndex];
+                bgMusic.play().catch(e => {});
+            }
+        });
     }
-    
-    if (currentTrack !== track) {
-        currentTrack = track;
-        bgMusic.src = track;
-        bgMusic.volume = window.musicVolume !== undefined ? window.musicVolume : 0.5;
+
+    if (currentDifficulty !== gameDifficulty) {
+        currentDifficulty = gameDifficulty;
+        currentPlaylist = newPlaylist;
+        currentPlaylistIndex = 0;
+        bgMusic.loop = (currentPlaylist.length === 1);
+        bgMusic.src = currentPlaylist[currentPlaylistIndex];
+        bgMusic.volume = window.musicVolume !== undefined ? window.musicVolume : 0.24;
         bgMusic.play().catch(error => {
             console.log("No music folder found, or playback blocked. Playing in silence.");
         });
@@ -177,6 +224,8 @@ function startMusic() {
 let gameDifficulty = "easy";
 let hardBotWaveTimer = 60.0;
 let hardBotWaveCount = 5;
+let pendingHardBotSpawns = 0;
+let hardBotSpawnTimer = 0;
 let hardBotAiTimer = 10.0;
 let globalFoodTimer = 20.0;
 let starvationTimer = 1.0;
@@ -197,6 +246,35 @@ const entities = [];
 const projectiles = [];
 const particleEffects = [];
 window.uiNeedsUpdate = false;
+function getItemEmoji(item) {
+    const map = {
+        "gold": "\u{1FA99}",
+        "food": "\u{1F33E}",
+        "premium_food": "\u{1F956}",
+        "wood": "\u{1FAB5}",
+        "stone": "\u{1FAA8}",
+        "iron": "\u{26D3}\u{FE0F}",
+        "brew": "\u{1F37A}",
+        "furniture": "\u{1FA91}",
+        "gem": "\u{1F48E}",
+        "cloth": "\u{1F455}",
+        "leather": "\u{1F462}",
+        "chain": "\u{26D3}\u{FE0F}",
+        "plate": "\u{1F6E1}\u{FE0F}",
+        "Spear": "\u{1F531}",
+        "Pike": "\u{1F531}",
+        "Halberd": "\u{1F531}",
+        "Poleaxe": "\u{1FA93}",
+        "Axe": "\u{1FA93}",
+        "Sword": "\u{1F5E1}\u{FE0F}",
+        "Mace": "\u{1F528}",
+        "Short Bow": "\u{1F3F9}",
+        "Longbow": "\u{1F3F9}",
+        "Crossbow": "\u{1F3F9}",
+        "Mangonel": "\u2728"
+    };
+    return map[item] || "\u{1F4E6}";
+}
 function updateUI() {
     window.uiNeedsUpdate = true;
 }
@@ -400,18 +478,22 @@ function getFloorHeight(unit, nextX, nextZ) {
                     }
                 }
             }
-        } else if (e.type !== "farm" && e.type !== "mine") {
+        } else if (e.type !== "farm" && e.type !== "mine" && e.type !== "tower") {
             const hw = (e.dimX !== undefined ? e.dimX : ((e.radius || 0.5) * 2)) / 2;
             const hd = (e.dimZ !== undefined ? e.dimZ : ((e.radius || 0.5) * 2)) / 2;
             
             if (nextX < e.x - hw - 1.0 || nextX > e.x + hw + 1.0 || nextZ < e.z - hd - 1.0 || nextZ > e.z + hd + 1.0) return;
             
+            let isInside = false;
+            let isTouching = false;
+            let tDistSq = 0;
+            const effColRad = Math.min(colRad, 0.4) * 1.5; // Increased to give leeway for units bumping on corners
+            
             const clampX = Math.max(e.x - hw, Math.min(nextX, e.x + hw));
             const clampZ = Math.max(e.z - hd, Math.min(nextZ, e.z + hd));
-            
-            const isInside = (clampX === nextX && clampZ === nextZ);
+            isInside = (clampX === nextX && clampZ === nextZ);
             const distSq = (nextX - clampX)**2 + (nextZ - clampZ)**2;
-            const isTouching = isInside || distSq < Math.pow(Math.min(colRad, 0.4) * 0.9, 2);
+            isTouching = isInside || distSq < effColRad * effColRad;
             
             if (isTouching) {
                 let roofHeight = e.y + (e.type === "wall_column" && e.blocks ? e.blocks.length : (e.height || 2.0));
@@ -432,41 +514,62 @@ function getFloorHeight(unit, nextX, nextZ) {
                     const unitGZ = Math.round(unit.z) + 150;
                     if (unitGX >= 0 && unitGX < 300 && unitGZ >= 0 && unitGZ < 300) {
                         const unitSurfs = pathGrid[unitGZ * 300 + unitGX];
-                        if (unitSurfs && unitSurfs.isWall && e.type === "tower") maxStep = 999.0;
-                        if (unitSurfs && unitSurfs.isTower && (e.type === "wall_column" || e.type === "gatehouse" || e.type === "wall_ramp")) maxStep = 999.0;
+                        const gHeight = getTerrainHeight(unit.x, unit.z);
+                        if (unit.y > gHeight + 0.5) {
+                            // maxStep=999 hack removed, rely on elevators
+                        }
                     }
                 }
                 
                 if (unit.y >= roofHeight - maxStep) {
                     if (roofHeight > floorHeight) {
                         floorHeight = roofHeight;
-                        if (e.type === "wall_column" || e.type === "gatehouse" || e.type === "keep" || e.type === "tower") {
+                        if (e.type === "wall_column" || e.type === "gatehouse" || e.type === "keep" || e.type === "tower_tile") {
                             onWall = true;
                             if (currentIsRamp) rampEntity = e;
                             else rampEntity = null;
                         }
                     }
-                } else if (!((e.type === "gatehouse" || e.type === "keep") && e.isOpen !== false)) {
+                } else {
                     let shouldEject = true;
-                    if (e.type === "tower" && unit.y >= e.y + 2.0 - 1.5) {
+                    if ((e.type === "gatehouse" || e.type === "keep") && e.isOpen !== false) {
+                        shouldEject = false;
+                    } else if (e.type === "tower_tile" && unit.y > getTerrainHeight(unit.x, unit.z) + 0.5) {
                         shouldEject = false;
                     }
                     if (shouldEject && isInside) {
-                        const dLeft = nextX - (e.x - hw);
-                        const dRight = (e.x + hw) - nextX;
-                        const dTop = nextZ - (e.z - hd);
-                        const dBottom = (e.z + hd) - nextZ;
-                        const minDist = Math.min(dLeft, dRight, dTop, dBottom);
-                        if (minDist > 0.15) {
-                            if (minDist === dLeft) ejectX = e.x - hw - (colRad + 0.1);
-                            else if (minDist === dRight) ejectX = e.x + hw + (colRad + 0.1);
-                            else if (minDist === dTop) ejectZ = e.z - hd - (colRad + 0.1);
-                            else ejectZ = e.z + hd + (colRad + 0.1);
+                        if (e.type === "tower" && inCell) {
+                            const dLeft = nextX - (inCell.x - 0.5);
+                            const dRight = (inCell.x + 0.5) - nextX;
+                            const dTop = nextZ - (inCell.z - 0.5);
+                            const dBottom = (inCell.z + 0.5) - nextZ;
+                            const minDist = Math.min(dLeft, dRight, dTop, dBottom);
+                            if (minDist > 0.15) {
+                                if (minDist === dLeft) ejectX = inCell.x - 0.5 - (colRad + 0.1);
+                                else if (minDist === dRight) ejectX = inCell.x + 0.5 + (colRad + 0.1);
+                                else if (minDist === dTop) ejectZ = inCell.z - 0.5 - (colRad + 0.1);
+                                else ejectZ = inCell.z + 0.5 + (colRad + 0.1);
+                            }
                         } else {
-                            // Unit is touching the edge but not deep enough to eject, do NOT hoist them to the roof
+                            const dLeft = nextX - (e.x - hw);
+                            const dRight = (e.x + hw) - nextX;
+                            const dTop = nextZ - (e.z - hd);
+                            const dBottom = (e.z + hd) - nextZ;
+                            const minDist = Math.min(dLeft, dRight, dTop, dBottom);
+                            if (minDist > 0.15) {
+                                if (minDist === dLeft) ejectX = e.x - hw - (colRad + 0.1);
+                                else if (minDist === dRight) ejectX = e.x + hw + (colRad + 0.1);
+                                else if (minDist === dTop) ejectZ = e.z - hd - (colRad + 0.1);
+                                else ejectZ = e.z + hd + (colRad + 0.1);
+                            }
+                        }
+                    } else if (!shouldEject && isTouching && (e.type === "tower_tile" || e.type === "gatehouse" || e.type === "keep")) {
+                        if (unit.y > floorHeight) {
+                            floorHeight = unit.y; // Sustains current altitude for elevators/passages
+                            onWall = true;
                         }
                     } else {
-                        // Unit is touching the outside of the bounding box, do NOT hoist them to the roof
+                        // (Comment obsolete: this block just sustains altitude, it doesn't hoist to roof)
                     }
                 }
             }
@@ -481,12 +584,12 @@ function getFloorHeight(unit, nextX, nextZ) {
         for (let cell of cells) {
             const cx = cell[0];
             const cz = cell[1];
-            if (Math.hypot(cx - nextX, cz - nextZ) <= 0.55) {
+            if (Math.hypot(cx - nextX, cz - nextZ) <= 0.8) {
                 if (cx >= -150 && cx < 150 && cz >= -150 && cz < 150) {
                     let surfs = pathGrid[(cz + 150) * 300 + (cx + 150)];
                     if (surfs && surfs.length > 0 && surfs.isWall) {
                         for (let i = 0; i < surfs.length; i++) {
-                            if (surfs[i] > floorHeight && (unit.y === 10000 || Math.abs(surfs[i] - unit.y) <= 1.5)) {
+                            if (surfs[i] > floorHeight && (unit.y === 10000 || Math.abs(surfs[i] - unit.y) <= 0.8)) {
                                 floorHeight = surfs[i];
                                 onWall = true;
                             }
@@ -920,25 +1023,26 @@ if (minimapCanvas) {
     luxuryKeys.forEach(k => {
         document.getElementById(`btn-build-${k}`).addEventListener("click", () => startPlacement(k));
     });
-    const militaryKeys = ["barracks", "mercenary_post", "poleturner", "gruntshop", "blacksmith", "fletcher", "knightarms", "tailor", "armorer", "siegeshop"];
+    const militaryKeys = ["barracks", "mercenary_post", "siegeshop", "poleturner", "gruntshop", "blacksmith", "knightarms", "fletcher", "tailor", "armorer"];
     militaryKeys.forEach(k => {
         document.getElementById(`btn-build-${k}`).addEventListener("click", () => startPlacement(k));
     });
     const weaponsToTrain = ["Spear", "Pike", "Halberd", "Poleaxe", "Axe", "Sword", "Mace", "ShortBow", "Longbow", "Crossbow"];
     weaponsToTrain.forEach(w => {
         const actualWeapon = w === "ShortBow" ? "Short Bow" : w;
-        document.getElementById(`btn-train-${w}`).addEventListener("click", () => trainUnitFromSelectedBarracks(actualWeapon));
+        document.getElementById(`btn-train-${w}`).addEventListener("click", (e) => trainUnitFromSelectedBarracks(actualWeapon, e));
     });
-    document.getElementById("btn-train-RoyalKnight").addEventListener("click", () => trainMercenary("RoyalKnight"));
-    document.getElementById("btn-train-Grunt").addEventListener("click", () => trainMercenary("Grunt"));
-    document.getElementById("btn-train-Thug").addEventListener("click", () => trainMercenary("Thug"));
-    document.getElementById("btn-train-Brute").addEventListener("click", () => trainMercenary("Brute"));
-    document.getElementById("btn-train-Slinger").addEventListener("click", () => trainMercenary("Slinger"));
-    document.getElementById("btn-train-Spy").addEventListener("click", () => trainMercenary("Spy"));
-    document.getElementById("btn-train-Assassin").addEventListener("click", () => trainMercenary("Assassin"));
-    const siegeToTrain = ["Shield", "Ballista", "Catapult", "Trebuchet"];
+    document.getElementById("btn-train-RoyalKnight").addEventListener("click", (e) => trainMercenary("RoyalKnight", e));
+    document.getElementById("btn-train-Doppelsoldner").addEventListener("click", (e) => trainMercenary("Doppelsoldner", e));
+    document.getElementById("btn-train-Grunt").addEventListener("click", (e) => trainMercenary("Grunt", e));
+    document.getElementById("btn-train-Thug").addEventListener("click", (e) => trainMercenary("Thug", e));
+    document.getElementById("btn-train-Brute").addEventListener("click", (e) => trainMercenary("Brute", e));
+    document.getElementById("btn-train-Slinger").addEventListener("click", (e) => trainMercenary("Slinger", e));
+    document.getElementById("btn-train-Spy").addEventListener("click", (e) => trainMercenary("Spy", e));
+    document.getElementById("btn-train-Assassin").addEventListener("click", (e) => trainMercenary("Assassin", e));
+    const siegeToTrain = ["Shield", "Ballista", "Catapult", "Mangonel", "Trebuchet"];
     siegeToTrain.forEach(w => {
-        document.getElementById(`btn-train-${w}`).addEventListener("click", () => trainSiegeUnitFromSelectedShop(w));
+        document.getElementById(`btn-train-${w}`).addEventListener("click", (e) => trainSiegeUnitFromSelectedShop(w, e));
     });
     document.getElementById("btn-restart").addEventListener("click", restartGame);
     const btnCancelQueue = document.getElementById("btn-cancel-military-queue");
@@ -1275,7 +1379,7 @@ function createEntity(type, faction, x, z, isPlanned = false, homeBuilding = nul
         z = isEvenZ ? Math.round(z - 0.5) + 0.5 : Math.round(z);
     }
     const id = nextEntityId++;
-    const base = BASE_STATS[type] || BUILDING_TYPES[type];
+    const base = BASE_STATS[type] || BUILDING_TYPES[type] || { maxHp: 100, radius: 0.5, height: 1 };
     const y = getTerrainHeight(x, z);
     const entity = {
         id: id,
@@ -1334,6 +1438,7 @@ function createEntity(type, faction, x, z, isPlanned = false, homeBuilding = nul
         entity.spawnTime = formatGameTime(globalGameTime);
     }
     if (type === "siege_catapult") entity.weapon = "Catapult";
+    else if (type === "siege_mangonel") entity.weapon = "Mangonel";
     else if (type === "siege_ballista") entity.weapon = "Ballista";
     else if (type === "siege_trebuchet") entity.weapon = "Trebuchet";
     // Set specialized inventory properties
@@ -1422,6 +1527,7 @@ function buildWagonMesh(hasCargo, faction) {
 }
 function buildEntityMesh(entity) {
     const group = new THREE.Group();
+    if (entity.type === "tower_tile") return group; // Invisible physics tile
     const teamColor = entity.faction === "red" ? 0xd32f2f : 0x1976d2;
     if (entity.type === "keep") {
         const bodyGeo = new THREE.CylinderGeometry(2.4, 2.8, 6.0, 8);
@@ -1632,18 +1738,18 @@ function buildEntityMesh(entity) {
         fence.position.y = 0.2;
         group.add(fence);
     } else if (entity.type === "loadhouse") {
-        const platform = new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.4, 5.0), new THREE.MeshStandardMaterial({ color: 0x5d4037 }));
+        const platform = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.4, 4.0), new THREE.MeshStandardMaterial({ color: 0x5d4037 }));
         platform.position.y = 0.2;
         group.add(platform);
         const trimMat = new THREE.MeshStandardMaterial({ color: teamColor });
-        const tN = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.1, 0.1), trimMat);
-        tN.position.set(0, 0.45, -2.55);
-        const tS = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.1, 0.1), trimMat);
-        tS.position.set(0, 0.45, 2.55);
-        const tE = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 5.0), trimMat);
-        tE.position.set(2.55, 0.45, 0);
-        const tW = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 5.0), trimMat);
-        tW.position.set(-2.55, 0.45, 0);
+        const tN = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.1, 0.1), trimMat);
+        tN.position.set(0, 0.45, -2.05);
+        const tS = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.1, 0.1), trimMat);
+        tS.position.set(0, 0.45, 2.05);
+        const tE = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 4.0), trimMat);
+        tE.position.set(2.05, 0.45, 0);
+        const tW = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 4.0), trimMat);
+        tW.position.set(-2.05, 0.45, 0);
         group.add(tN, tS, tE, tW);
         if (entity.hasHorse) {
             const wagonGroup = new THREE.Group();
@@ -1767,7 +1873,7 @@ function buildEntityMesh(entity) {
             mat.transparent = true;
             mat.opacity = 0.4;
         }
-        const visualRadius = Math.max(0.5, ((entity.dimX || (entity.radius ? entity.radius * 2 + 1 : 3)) / 2.0) - 0.15);
+        const visualRadius = Math.max(0.5, ((entity.dimX || (entity.radius ? entity.radius * 2 + 1 : 3)) / 2.0) + 0.15);
         const colGeo = new THREE.CylinderGeometry(visualRadius, visualRadius, entity.height, 24);
         const mesh = new THREE.Mesh(colGeo, mat);
         mesh.position.set(0, entity.height / 2, 0);
@@ -2251,6 +2357,48 @@ function buildEntityMesh(entity) {
         pouch.position.y = 0.4;
         toolGroup.add(pouch);
         group.add(toolGroup);
+    } else if (entity.type === "soldier" && entity.weapon === "Doppelsoldner") {
+        const bodyCanvas = document.createElement("canvas");
+        bodyCanvas.width = 64; bodyCanvas.height = 64;
+        const bctx = bodyCanvas.getContext("2d");
+        const teamColor = entity.faction === "red" ? "#d32f2f" : "#1976d2";
+        bctx.fillStyle = "#ffd700"; // Yellow
+        bctx.fillRect(0,0,64,64);
+        bctx.fillStyle = teamColor;
+        bctx.fillRect(0,0,32,32); bctx.fillRect(32,32,32,32);
+        const bodyTex = new THREE.CanvasTexture(bodyCanvas);
+        bodyTex.magFilter = THREE.NearestFilter;
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.9, 8), new THREE.MeshStandardMaterial({ map: bodyTex }));
+        body.position.y = 0.45;
+        body.castShadow = true;
+        group.add(body);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.20, 8, 8), new THREE.MeshStandardMaterial({ color: 0xffcc80 }));
+        head.position.y = 1.05;
+        head.castShadow = true;
+        group.add(head);
+        const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.1, 8), new THREE.MeshStandardMaterial({ color: 0xffd700 }));
+        hat.position.y = 1.25;
+        group.add(hat);
+        const feather = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.3, 0.04), new THREE.MeshStandardMaterial({ color: entity.faction === "red" ? 0xd32f2f : 0x1976d2 }));
+        feather.position.set(0.15, 1.3, 0.1);
+        feather.rotation.z = -Math.PI/6;
+        feather.rotation.x = Math.PI/6;
+        group.add(feather);
+        // Greatsword
+        const toolGroup = new THREE.Group();
+        toolGroup.name = "weaponGroup";
+        toolGroup.position.set(0.42, 0.4, 0.2);
+        toolGroup.rotation.x = Math.PI / 4;
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.3, 0.02), new THREE.MeshStandardMaterial({ color: 0xcfd8dc, metalness: 0.9, roughness: 0.1 }));
+        blade.position.y = 0.65;
+        const hilt = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.3, 8), new THREE.MeshStandardMaterial({ color: 0x3e2723 }));
+        hilt.position.y = -0.15;
+        const crossguard = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.04, 0.04), new THREE.MeshStandardMaterial({ color: 0xffd700, metalness: 0.8 }));
+        crossguard.position.y = 0;
+        toolGroup.add(blade);
+        toolGroup.add(hilt);
+        toolGroup.add(crossguard);
+        group.add(toolGroup);
     } else if (entity.type === "soldier" && entity.weapon === "Brute") {
         const bruteGroup = new THREE.Group();
         // Big hulking ugly dumb peasant. Skin color body, loincloth.
@@ -2411,19 +2559,49 @@ function buildEntityMesh(entity) {
         group.add(chassis);
         const armGroup = new THREE.Group();
         armGroup.name = "catapultArmGroup";
-        armGroup.position.set(0, 0.8, -0.6); // pivot point
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.3, 2.0, 0.2), new THREE.MeshStandardMaterial({ color: 0x3e2723 }));
-        arm.position.set(0, 1.0, 0.1);
+        armGroup.position.set(0, 0.8, -0.2); // pivot point
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.8, 0.2), new THREE.MeshStandardMaterial({ color: 0x3e2723 }));
+        arm.position.set(0, 0.9, 0.0);
         armGroup.add(arm);
         const bowl = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.2, 0.6), new THREE.MeshStandardMaterial({ color: 0x4e342e }));
-        bowl.position.set(0, 2.0, 0.2);
+        bowl.position.set(0, 1.8, 0.0);
         armGroup.add(bowl);
-        // Initial resting rotation
-        armGroup.rotation.x = -Math.PI / 6;
+        armGroup.rotation.x = Math.PI / 6;
         group.add(armGroup);
         const wheels = [ [-0.8, 0.8], [0.8, 0.8], [-0.8, -0.8], [0.8, -0.8] ];
         wheels.forEach(pos => {
             const w = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.2, 8), new THREE.MeshStandardMaterial({ color: 0x3e2723 }));
+            w.position.set(pos[0], 0.4, pos[1]);
+            w.rotation.z = Math.PI / 2;
+            group.add(w);
+        });
+    } else if (entity.type === "siege_mangonel") {
+        const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.5, 2.2), new THREE.MeshStandardMaterial({ color: 0x4a3219 }));
+        chassis.position.y = 0.5;
+        chassis.castShadow = true;
+        group.add(chassis);
+        const armGroup = new THREE.Group();
+        armGroup.name = "catapultArmGroup";
+        armGroup.position.set(0, 0.8, -0.2); // pivot point
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.8, 0.2), new THREE.MeshStandardMaterial({ color: 0x2e1a0f }));
+        arm.position.set(0, 0.9, 0.0);
+        armGroup.add(arm);
+        const sling = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.4), new THREE.MeshStandardMaterial({ color: 0x8b4513 }));
+        sling.position.set(0, 1.8, 0.2);
+        armGroup.add(sling);
+        const rope1 = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.4), new THREE.MeshStandardMaterial({ color: 0xddccaa }));
+        rope1.position.set(0.2, 1.8, 0.1);
+        rope1.rotation.x = Math.PI/4;
+        armGroup.add(rope1);
+        const rope2 = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.4), new THREE.MeshStandardMaterial({ color: 0xddccaa }));
+        rope2.position.set(-0.2, 1.8, 0.1);
+        rope2.rotation.x = Math.PI/4;
+        armGroup.add(rope2);
+        armGroup.rotation.x = Math.PI / 6;
+        group.add(armGroup);
+        const wheels = [ [-0.8, 0.8], [0.8, 0.8], [-0.8, -0.8], [0.8, -0.8] ];
+        wheels.forEach(pos => {
+            const w = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.2, 8), new THREE.MeshStandardMaterial({ color: 0x2e1a0f }));
             w.position.set(pos[0], 0.4, pos[1]);
             w.rotation.z = Math.PI / 2;
             group.add(w);
@@ -2702,7 +2880,66 @@ function updateCameraPosition() {
     }
     camera.lookAt(cameraLookAt);
 }
-// --- PATHFINDING ---
+function getClosestValidNode(sx, sz, ex, ez) {
+    let x0 = Math.round(ex);
+    let y0 = Math.round(ez);
+    const x1 = Math.round(sx);
+    const y1 = Math.round(sz);
+    const dx = Math.abs(x1 - x0);
+    const dy = Math.abs(y1 - y0);
+    const sx_step = (x0 < x1) ? 1 : -1;
+    const sy_step = (y0 < y1) ? 1 : -1;
+    let err = dx - dy;
+
+    while (true) {
+        if (x0 < -150 || x0 >= 150 || y0 < -150 || y0 >= 150) break;
+        const idx = (y0 + 150) * 300 + (x0 + 150);
+
+        if (regionGrid[idx] !== 0 && regionGrid[idx] !== 65535) {
+            return { x: x0, z: y0 };
+        }
+
+        if (x0 === x1 && y0 === y1) break;
+        const e2 = 2 * err;
+        if (e2 > -dy) { err -= dy; x0 += sx_step; }
+        if (e2 < dx) { err += dx; y0 += sy_step; }
+    }
+    return { x: Math.round(sx), z: Math.round(sz) };
+}
+function getFurthestReachableNode(sx, sz, ex, ez, sRegion) {
+    let x0 = Math.round(sx);
+    let y0 = Math.round(sz);
+    const x1 = Math.round(ex);
+    const y1 = Math.round(ez);
+    const dx = Math.abs(x1 - x0);
+    const dy = Math.abs(y1 - y0);
+    const sx_step = (x0 < x1) ? 1 : -1;
+    const sy_step = (y0 < y1) ? 1 : -1;
+    let err = dx - dy;
+
+    let lastValidX = x0;
+    let lastValidZ = y0;
+
+    while (true) {
+        if (x0 < -150 || x0 >= 150 || y0 < -150 || y0 >= 150) break;
+        const idx = (y0 + 150) * 300 + (x0 + 150);
+        
+        if (regionGrid[idx] !== sRegion && regionGrid[idx] !== 65535) {
+            break;
+        }
+        if (regionGrid[idx] === sRegion) {
+            lastValidX = x0;
+            lastValidZ = y0;
+        }
+
+        if (x0 === x1 && y0 === y1) break;
+        const e2 = 2 * err;
+        if (e2 > -dy) { err -= dy; x0 += sx_step; }
+        if (e2 < dx) { err += dx; y0 += sy_step; }
+    }
+    return { x: lastValidX, z: lastValidZ };
+}
+
 const pathGrid = new Array(300 * 300);
 const rampGrid = new Uint8Array(90000);
 const regionGrid = new Uint16Array(90000);
@@ -2923,7 +3160,7 @@ function updatePathGrid() {
         if (e.state === "dead" || !e.mesh || !e.mesh.visible || (e.isPlanned && e.resourcesDelivered === 0)) return;
         const hw = (e.dimX || 1) / 2;
         const hd = (e.dimZ || 1) / 2;
-        if (e.type !== "wall_column" && e.type !== "gatehouse" && e.type !== "tower" && e.type !== "wall_ramp") {
+        if (e.type !== "wall_column" && e.type !== "gatehouse" && e.type !== "tower" && e.type !== "wall_ramp" && e.type !== "tower_tile") {
             const isBuilding = e.type !== "tree" && e.type !== "iron" && e.type !== "stone" && e.type !== "gold";
             if (isBuilding) {
                 // Buildings use box collision
@@ -3003,25 +3240,8 @@ function updatePathGrid() {
                 }
             }
         } else {
-            if (e.type === "tower" && e.footprint) {
-                e.footprint.forEach(p => {
-                    const x = Math.round(p.x) + 150;
-                    const z = Math.round(p.z) + 150;
-                    if (x >= 0 && x < 300 && z >= 0 && z < 300) {
-                        const idx = z * 300 + x;
-                        let currentSurfs = pathGrid[idx] || [];
-                        let lowerY = e.y + 2.0;
-                        let roofY = e.y + e.height;
-                        if (!currentSurfs.includes(lowerY)) currentSurfs.push(lowerY);
-                        if (!currentSurfs.includes(roofY)) currentSurfs.push(roofY);
-                        rampGrid[idx] = 3; // Elevator!
-                        currentSurfs.isBuilding = true;
-                        currentSurfs.isWall = true;
-                        currentSurfs.isTower = true;
-                        pathGrid[idx] = currentSurfs;
-                    }
-                });
-                return; // exit the forEach callback early
+            if (e.type === "tower") {
+                return; // parent tower has no collision, child tiles handle it
             }
             const minX = Math.max(0, Math.round(e.x - hw + 0.01 + 150));
             const maxX = Math.min(299, Math.round(e.x + hw - 0.01 + 150));
@@ -3044,9 +3264,21 @@ function updatePathGrid() {
                         let groundY = getTerrainHeight(cx, cz);
                         if (!currentSurfs.includes(groundY)) currentSurfs.push(groundY);
                         if (!currentSurfs.includes(roofHeight)) currentSurfs.push(roofHeight);
+                        for (let y = 1.0; y < e.height; y += 1.0) {
+                            let nodeY = e.y + y;
+                            if (!currentSurfs.includes(nodeY)) currentSurfs.push(nodeY);
+                        }
                         rampGrid[idx] = 3;
                         currentSurfs.isOpenGate = true;
                         if (e.type === "gatehouse") currentSurfs.isTower = true;
+                    } else if (e.type === "tower_tile") {
+                        if (!currentSurfs.includes(roofHeight)) currentSurfs.push(roofHeight);
+                        for (let y = 2.0; y < e.height; y += 1.0) {
+                            let nodeY = e.y + y;
+                            if (!currentSurfs.includes(nodeY)) currentSurfs.push(nodeY);
+                        }
+                        rampGrid[idx] = 3;
+                        currentSurfs.isTower = true;
                     } else {
                         if (!currentSurfs.includes(roofHeight)) currentSurfs.push(roofHeight);
                     }
@@ -3084,6 +3316,7 @@ function smoothPath(path, unit) {
     return smoothed;
 }
 function hasLineOfSight(p1, p2, unit) {
+    if (p1.y !== undefined && p2.y !== undefined && Math.abs(p1.y - p2.y) > 0.8) return false;
     const isAssassin = unit && unit.weapon === "Assassin";
     const dist = Math.hypot(p2.x - p1.x, p2.z - p1.z);
     const steps = Math.max(1, Math.ceil(dist * 5));
@@ -3267,7 +3500,7 @@ function getUncrowdedNearbySpot(targetPos, unit, activeUnits) {
     }
     return null;
 }
-function findPath(unit, targetPos, targetRadius = 0) {
+function findPath(unit, targetPos, targetRadius = 0, isFallback = false) {
     const isAssassin = unit && unit.weapon === "Assassin";
     let sx = Math.max(-150, Math.min(149, Math.round(unit.x)));
     let sz = Math.max(-150, Math.min(149, Math.round(unit.z)));
@@ -3306,7 +3539,8 @@ function findPath(unit, targetPos, targetRadius = 0) {
         }
     }
     let tSurfaces = pathGrid[(ez + 150) * 300 + (ex + 150)];
-    if (tSurfaces && (tSurfaces.length === 0 || (!isAssassin && tSurfaces.isBuilding && !tSurfaces.isWall))) {
+    let isMissingElevation = targetPos.y > getTerrainHeight(targetPos.x, targetPos.z) + 0.5 && (!tSurfaces || !tSurfaces.some(y => Math.abs(y - targetPos.y) <= 1.5));
+    if (tSurfaces && (tSurfaces.length === 0 || (!isAssassin && tSurfaces.isBuilding && !tSurfaces.isWall) || isMissingElevation)) {
         let bestDist = Infinity;
         let bestX = ex, bestZ = ez;
         let found = false;
@@ -3317,7 +3551,8 @@ function findPath(unit, targetPos, targetRadius = 0) {
                         const nx = ex + dx, nz = ez + dz;
                         if (nx >= -150 && nx < 150 && nz >= -150 && nz < 150) {
                             let surf = pathGrid[(nz + 150) * 300 + (nx + 150)];
-                            if (!surf || (surf.length > 0 && (isAssassin || !(surf.isBuilding && !surf.isWall)))) {
+                            let hasValidY = !isMissingElevation || (surf && surf.some(y => Math.abs(y - targetPos.y) <= 1.5));
+                            if (!surf || (surf.length > 0 && (isAssassin || !(surf.isBuilding && !surf.isWall)) && hasValidY)) {
                                 let dist = Math.hypot(nx - sx, nz - sz);
                                 if (dist < bestDist) {
                                     bestDist = dist;
@@ -3369,7 +3604,7 @@ function findPath(unit, targetPos, targetRadius = 0) {
         let bestDist = Infinity;
         let bestX = ex;
         let bestZ = ez;
-        for (let r = 1; r <= 8 && !foundAlternative; r++) {
+        for (let r = 1; r <= 60 && !foundAlternative; r++) {
             for (let ox = -r; ox <= r; ox++) {
                 for (let oz = -r; oz <= r; oz++) {
                     if (Math.max(Math.abs(ox), Math.abs(oz)) !== r) continue;
@@ -3391,14 +3626,19 @@ function findPath(unit, targetPos, targetRadius = 0) {
             }
         }
         if (!foundAlternative || Math.hypot(unit.x - bestX, unit.z - bestZ) < 1.5) {
+            let original_ex = Math.max(-150, Math.min(149, Math.round(targetPos.x)));
+            let original_ez = Math.max(-150, Math.min(149, Math.round(targetPos.z)));
+            if (unit && !isFallback && ["moving", "fightmove", "attack_ground", "attacking"].includes(unit.state)) {
+                const fallback = getFurthestReachableNode(sx, sz, original_ex, original_ez, sRegion);
+                if (fallback.x !== sx || fallback.z !== sz) {
+                    return findPath(unit, { x: fallback.x, y: getTerrainHeight(fallback.x, fallback.z), z: fallback.z }, Math.max(targetRadius, Math.hypot(fallback.x - targetPos.x, fallback.z - targetPos.z) + 0.1), true);
+                }
+            }
             return null;
         } else {
             ex = bestX;
             ez = bestZ;
-            // Provide a fallback target radius if we found an alternative to prevent failure when the alternative is further than targetRadius
-            if (targetRadius > 0) {
-                targetRadius = Math.max(targetRadius, Math.hypot(ex - targetPos.x, ez - targetPos.z) + 0.1);
-            }
+            targetRadius = Math.max(targetRadius, Math.hypot(ex - targetPos.x, ez - targetPos.z) + 0.1);
         }
     }
     const nodes = new Map();
@@ -3409,14 +3649,18 @@ function findPath(unit, targetPos, targetRadius = 0) {
     openHeap.push(startNode);
     let maxNodes = 4000;
     while (openHeap.size() > 0) {
-        if (--maxNodes <= 0) return null;
+        if (--maxNodes <= 0) { console.log("AStar max nodes!", sx, sz, ex, ez); break; }
         if (window.pathNodesEvaluatedThisFrame !== undefined) {
             window.pathNodesEvaluatedThisFrame++;
-            if (window.pathNodesEvaluatedThisFrame > 8000) return null;
+            if (window.pathNodesEvaluatedThisFrame > 8000 && !isFallback) break;
         }
         const current = openHeap.pop();
         current.closed = true;
-        if ((targetRadius === 0 && current.x === ex && current.z === ez && Math.abs(current.y - targetPos.y) < 1.0) || (targetRadius > 0 && Math.hypot(current.x - targetPos.x, current.z - targetPos.z) <= targetRadius && Math.abs(current.y - targetPos.y) <= Math.max(1.5, targetRadius))) {
+        let yTolerance = Math.max(1.5, targetRadius);
+        if (unit && unit.workerBuilding && (unit.workerBuilding.type === "wall_column" || unit.workerBuilding.type === "wall_ramp" || unit.workerBuilding.type === "gatehouse" || unit.workerBuilding.type === "tower")) {
+            yTolerance = 12.0;
+        }
+        if ((targetRadius === 0 && current.x === ex && current.z === ez && Math.abs(current.y - targetPos.y) < 1.0) || (targetRadius > 0 && Math.hypot(current.x - targetPos.x, current.z - targetPos.z) <= targetRadius && Math.abs(current.y - targetPos.y) <= yTolerance)) {
             const path = [];
             let curr = current;
             while (curr.parent) {
@@ -3480,7 +3724,7 @@ function findPath(unit, targetPos, targetRadius = 0) {
                 const isSiege = unit && unit.type && unit.type.startsWith("siege_");
                 const isVerticalTeleport = (dx === 0 && dz === 0);
                 if (isVerticalTeleport) {
-                    if (isSiege) continue; // Siege units cannot use elevators
+                    if (isSiege && !(nSurfs.isTower && !nSurfs.isOpenGate)) continue; // Siege units can only use tower elevators
                     const currentValid = nSurfs.some(y => Math.abs(y - current.y) < 0.1);
                     if (!currentValid) continue;
                     if (ny === current.y) continue;
@@ -3499,15 +3743,9 @@ function findPath(unit, targetPos, targetRadius = 0) {
                         const nextSurfs = pathGrid[idx];
                         if (currSurfs) {
                             if (nextSurfs) {
-                                if (nextSurfs.isTower && currSurfs.isWall && current.y >= ny) {
-                                    maxJumpDown = 999;
-                                } else if (nextSurfs.isTower && currSurfs.isWall && ny >= current.y) {
-                                    maxJumpUp = 999;
-                                } else if (currSurfs.isTower && nextSurfs.isWall && current.y >= ny) {
-                                    maxJumpDown = 999;
-                                } else if (currSurfs.isTower && nextSurfs.isWall && ny >= current.y) {
-                                    maxJumpUp = 999;
-                                }
+                                const cElevated = current.y > getTerrainHeight(current.x, current.z) + 0.5;
+                                const nElevated = ny > getTerrainHeight(nx, nz) + 0.5;
+                                // Tower/Wall jump hacks removed to force A* to use elevator paths (just like Gatehouses)
                             }
                         }
                         if (unit && unit.weapon === "Assassin") {
@@ -3561,6 +3799,14 @@ function findPath(unit, targetPos, targetRadius = 0) {
                     }
                 }
             }
+        }
+    }
+    if (unit && !isFallback && ["moving", "fightmove", "attack_ground", "attacking"].includes(unit.state)) {
+        let original_ex = Math.max(-150, Math.min(149, Math.round(targetPos.x)));
+        let original_ez = Math.max(-150, Math.min(149, Math.round(targetPos.z)));
+        const fallback = getClosestValidNode(sx, sz, original_ex, original_ez);
+        if (fallback.x !== sx || fallback.z !== sz) {
+            return findPath(unit, { x: fallback.x, y: getTerrainHeight(fallback.x, fallback.z), z: fallback.z }, Math.max(targetRadius, Math.hypot(fallback.x - targetPos.x, fallback.z - targetPos.z) + 0.1), true);
         }
     }
     return null;
@@ -3809,7 +4055,6 @@ function buildCarriedMap(faction, skipUnit = null) {
     return carriedMap;
 }
 function findNextChainedWall(unit, isFetching = false, fallbackRef = null) {
-    if (isFetching) return false; // Delegate fetching completely to processConstructionQueue to utilize full chunks
     let plannedWalls = entities.filter(e => {
         if (!e.isPlanned || e.isUnreachable || e.faction !== unit.faction) return false;
         if (e.type !== "wall_column" && e.type !== "gatehouse" && e.type !== "wall_ramp" && e.type !== "tower") return false;
@@ -3847,7 +4092,7 @@ function findNextChainedWall(unit, isFetching = false, fallbackRef = null) {
         });
         let currentlyCarriedMap = buildCarriedMap(unit.faction, unit);
         let bestWall = null;
-        let bestScore = Infinity;
+        let bestScore = -Infinity;
         plannedWalls.forEach((w, index) => {
             let needed = w.resourcesNeededTotal - w.resourcesDelivered;
             if (needed <= 0) return;
@@ -3856,26 +4101,34 @@ function findNextChainedWall(unit, isFetching = false, fallbackRef = null) {
             let refX = unit.workerBuilding ? unit.workerBuilding.x : (fallbackRef ? fallbackRef.x : unit.x);
             let refZ = unit.workerBuilding ? unit.workerBuilding.z : (fallbackRef ? fallbackRef.z : unit.z);
             let distToRef = Math.hypot(w.x - refX, w.z - refZ);
+            let distToKeep = keep ? Math.hypot(w.x - keep.x, w.z - keep.z) : 0;
             let score;
-            if (distToRef < 1.6) {
-                // Adjacent (directly touching): highest priority first, completely ignoring claims
-                score = -5000000 + index;
+            if (distToRef <= 10.0) {
+                score = distToKeep - (distToRef / 3.0);
             } else {
-                // Cascade outwards in 5-unit bands
-                let band = Math.floor(distToRef / 5.0);
+                let band = Math.floor(distToRef / 10.0);
                 let bandPenalty = band * 1000000;
                 let claimPenalty = isClaimed ? 500000 : 0;
-                score = bandPenalty + claimPenalty + index;
+                score = distToKeep - bandPenalty - claimPenalty - index - 10000000;
             }
-            if (score < bestScore) {
+            if (score > bestScore) {
                 bestScore = score;
                 bestWall = w;
             }
         });
         if (bestWall) {
             unit.workerBuilding = bestWall;
-            unit.state = "constructing_delivering";
-            unit.targetPosition = new THREE.Vector3(bestWall.x, getTerrainHeight(bestWall.x, bestWall.z), bestWall.z);
+            if (isFetching) {
+                unit.state = "constructing_fetching";
+                unit.intendedFetchAmount = 20;
+                unit.payloadResource = bestWall.material || ((bestWall.type === "wall_column" || bestWall.type === "gatehouse" || bestWall.type === "wall_ramp" || bestWall.type === "tower") ? "stone" : "wood");
+                if (keep) {
+                    unit.targetPosition = new THREE.Vector3(keep.x, getTerrainHeight(keep.x, keep.z), keep.z);
+                }
+            } else {
+                unit.state = "constructing_delivering";
+                unit.targetPosition = new THREE.Vector3(bestWall.x, getTerrainHeight(bestWall.x, bestWall.z), bestWall.z);
+            }
             unit.path = null;
             return true;
         }
@@ -3965,6 +4218,12 @@ function completeBuilding(b) {
     needsPathGridUpdate = true;
     consumeBlueprintResources(b);
     b.isPlanned = false;
+    if (b.type === "tower" && b.childTiles) {
+        b.childTiles.forEach(tileId => {
+            let tile = entities.find(e => e.id === tileId);
+            if (tile) tile.isPlanned = false;
+        });
+    }
     if (b.type === "wall_column" || b.type === "gatehouse" || b.type === "tower") {
         scene.remove(b.mesh);
         b.mesh = buildEntityMesh(b);
@@ -3982,7 +4241,7 @@ function completeBuilding(b) {
     }
     buildingGridDirty = true;
     showStatusLog(b.faction.toUpperCase() + " " + b.type + " constructed!");
-    updateUI();
+        updateUI();
 }
 function getUnitMass(u) {
     let mass = 1.0;
@@ -4117,7 +4376,10 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
                     unit.path = null;
                 } else if (unit.state === "constructing_delivering") {
                     const b = unit.workerBuilding;
-                    const reach = b ? (b.radius || Math.max(b.dimX || 1, b.dimZ || 1) / 2) + 2.0 : 2.5;
+                    let reach = b ? (b.radius || Math.max(b.dimX || 1, b.dimZ || 1) / 2) + 2.0 : 2.5;
+                    if (b && (b.type === "wall_column" || b.type === "gatehouse" || b.type === "wall_ramp" || b.type === "tower" || b.type === "tower_tile")) {
+                        reach = (b.radius || Math.max(b.dimX || 1, b.dimZ || 1) / 2) + 5.5;
+                    }
                     if (distToTarget <= reach) {
                         let amountToDeliver = Math.min(unit.payloadAmount, (b.resourcesNeededTotal || 0) - b.resourcesDelivered);
                         b.resourcesDelivered += amountToDeliver;
@@ -4165,8 +4427,26 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
                 const distToTarget = Math.hypot(unit.x - unit.targetPosition.x, unit.z - unit.targetPosition.z);
                 if (distToTarget <= 6.0) {
                     let rType = unit.payloadResource || "wood";
-                    resources[rType] += unit.payloadAmount;
+                    if (unit.payloadAmount) resources[rType] += unit.payloadAmount;
                     unit.payloadAmount = 0;
+
+                    if (unit.disbandGoods && unit.targetBuilding) {
+                        const b = unit.targetBuilding;
+                        if (b.state !== "dead" && b.inventory) {
+                            if (unit.disbandGoods.weapon) b.inventory[unit.disbandGoods.weapon] = (b.inventory[unit.disbandGoods.weapon] || 0) + 1;
+                            if (unit.disbandGoods.armors) {
+                                unit.disbandGoods.armors.forEach(a => {
+                                    b.inventory[a] = (b.inventory[a] || 0) + 1;
+                                });
+                            }
+                            if (unit.disbandGoods.hasHorse) {
+                                b.inventory["horse"] = (b.inventory["horse"] || 0) + 1;
+                            }
+                        }
+                        unit.disbandGoods = null;
+                        unit.targetBuilding = null;
+                    }
+
                     if (unit.homeBuilding && unit.homeBuilding.state !== "dead") {
                         unit.state = "going_home";
                         unit.targetPosition = new THREE.Vector3(unit.homeBuilding.x, getTerrainHeight(unit.homeBuilding.x, unit.homeBuilding.z), unit.homeBuilding.z);
@@ -4219,7 +4499,7 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
         }
         let isMovingThisFrame = false;
         // Don't steer if miner/worker is inside a mine/shop
-        if (unit.state === "farming" || unit.state === "crafting" || !unit.mesh || (!unit.mesh.visible && unit.weapon !== "Assassin")) {
+        if (unit.state === "crafting" || !unit.mesh || (!unit.mesh.visible && unit.weapon !== "Assassin")) {
             return;
         }
         if (unit.targetPosition) {
@@ -4251,12 +4531,17 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
                     unit.pathCooldown = unit.path ? 15 : 60 + Math.floor(Math.random() * 60);
                     unit.repathTimer = 0;
                     if (!unit.path) {
+                        if (window.pathNodesEvaluatedThisFrame > 8000) {
+                            unit.pathCooldown = 15 + Math.floor(Math.random() * 10);
+                            return; // A* budget exhausted this frame. Do not count as a fail, try again later.
+                        }
+                        
                         let isClose = false;
                         if (unit.targetPosition) {
                             const dist = Math.hypot(unit.x - unit.targetPosition.x, unit.z - unit.targetPosition.z);
                             if (dist <= Math.max(2.0, (pathRadius || 0) + 1.0)) {
                                 isClose = true;
-                                unit.pathFailCount = 0;
+                                unit.pathFails = [];
                             }
                         }
                         if (!isClose) {
@@ -4265,7 +4550,7 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
                             if (regionGrid[sz * 300 + sx] === 65535) {
                                 unit.stuckCount = 4;
                                 unit.progressFrames = 999;
-                            } else if (!["attack_ground", "attacking", "constructing_fetching", "constructing_delivering", "fetching", "returning_payload", "mining", "farming", "worker_fetching", "worker_returning_to_shop_with_materials", "worker_delivering_item", "worker_returning_to_shop", "shop_worker", "loadhouse_peasant_fetching", "loadhouse_peasant_delivering", "woodcutter_walking_to_tree", "woodcutter_walking_to_hut", "woodcutter_delivering", "miner_delivering", "miner_returning", "miner", "farmer", "farmer_walking_to_keep", "farmer_walking_to_farm", "market_worker", "loadhouse_worker", "loadhouse_fetching_horse", "going_home", "training", "siege_training", "wagon_delivering"].includes(unit.state)) {
+                            } else if (!["moving", "fightmove", "attack_ground", "attacking", "constructing_fetching", "constructing_delivering", "fetching", "returning_payload", "mining", "farming", "worker_fetching", "worker_returning_to_shop_with_materials", "worker_delivering_item", "worker_returning_to_shop", "shop_worker", "loadhouse_peasant_fetching", "loadhouse_peasant_delivering", "woodcutter_walking_to_tree", "woodcutter_walking_to_hut", "woodcutter_delivering", "miner_delivering", "miner_returning", "miner", "farmer", "farmer_walking_to_keep", "farmer_walking_to_farm", "market_worker", "loadhouse_worker", "loadhouse_fetching_horse", "going_home", "training", "siege_training", "wagon_delivering"].includes(unit.state)) {
                                 unit.targetPosition = null;
                                 if (unit.state === "moving" || unit.state === "fightmove") {
                                     if (!processNextCommand(unit)) unit.state = (unit.type === "peasant") ? "wander" : "idle";
@@ -4297,8 +4582,10 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
                                 unit.state = "wander";
                             }
                             if (window.abortWorkerWithZzz) {
-                                unit.pathFailCount = (unit.pathFailCount || 0) + 1;
-                                if (unit.pathFailCount > 3) {
+                                if (!unit.pathFails) unit.pathFails = [];
+                                unit.pathFails.push(gameFrameCount);
+                                unit.pathFails = unit.pathFails.filter(frame => gameFrameCount - frame <= 180);
+                                if (unit.pathFails.length >= 11) {
                                     window.abortWorkerWithZzz(unit, entities);
                                 } else {
                                     unit.pathCooldown = 15;
@@ -4315,7 +4602,7 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
                 if (!unit.targetPosition) return;
                 localTarget = unit.targetPosition;
             } else {
-                unit.pathFailCount = 0;
+                unit.pathFails = [];
                 // Continuous string pulling for fluid movement
                 let nextIndex = 0;
                 for (let i = 1; i < Math.min(unit.path.length, 5); i++) {
@@ -4350,32 +4637,7 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
                     }
                 }
             }
-            let isTowerWallJump = false;
-            if (localTarget.y !== undefined && Math.abs(localTarget.y - unit.y) > 0.8 && typeof pathGrid !== "undefined") {
-                const unitGX = Math.round(unit.x) + 150;
-                const unitGZ = Math.round(unit.z) + 150;
-                const tgtGX = Math.round(localTarget.x) + 150;
-                const tgtGZ = Math.round(localTarget.z) + 150;
-                if (unitGX >= 0 && unitGX < 300 && unitGZ >= 0 && unitGZ < 300 && tgtGX >= 0 && tgtGX < 300 && tgtGZ >= 0 && tgtGZ < 300) {
-                    const surfsC = pathGrid[unitGZ * 300 + unitGX];
-                    const surfsN = pathGrid[tgtGZ * 300 + tgtGX];
-                    if (surfsC && (unitGX !== tgtGX || unitGZ !== tgtGZ)) {
-                        if (surfsN && surfsC.isWall && surfsN.isWall) {
-                            let nearT = surfsC.isTower || surfsN.isTower;
-                            if (!nearT) {
-                                for(let ox=-1; ox<=1; ox++) for(let oz=-1; oz<=1; oz++) {
-                                    let s = pathGrid[(unitGZ+oz)*300 + (unitGX+ox)];
-                                    if (s && s.isTower) nearT = true;
-                                }
-                            }
-                            if (nearT && Math.abs(localTarget.y - unit.y) > 1.2) {
-                                isTowerWallJump = true;
-                            }
-                        }
-                    }
-
-                }
-            }
+            let isTowerWallJump = false; // Obsolete hack removed
 
             let dist2D = Math.hypot(localTarget.x - unit.x, localTarget.z - unit.z);
             let dropWaypoint = dist2D < shiftDist;
@@ -4404,12 +4666,14 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
                             }
                         }
                     }
-                    if (isElevator && !isTowerWallJump && unit.weapon !== "Assassin") {
+                    if (isElevator && !isTowerWallJump && unit.weapon !== "Assassin" && unit.path && unit.path.length > 0) {
                         unit.y = localTarget.y; // Execute vertical teleport (gatehouse elevator)
                         unit.mesh.position.set(unit.x, unit.y, unit.z);
                     } else if (!isTowerWallJump && unit.weapon !== "Assassin" && Math.abs(localTarget.y - unit.y) > 2.5) {
-                        unit.pathFailCount = (unit.pathFailCount || 0) + 1;
-                        if (unit.pathFailCount > 3 && window.abortWorkerWithZzz) {
+                        if (!unit.pathFails) unit.pathFails = [];
+                        unit.pathFails.push(gameFrameCount);
+                        unit.pathFails = unit.pathFails.filter(frame => gameFrameCount - frame <= 180);
+                        if (unit.pathFails.length >= 11 && window.abortWorkerWithZzz) {
                             window.abortWorkerWithZzz(unit, entities);
                         } else {
                             unit.path = null;
@@ -4425,8 +4689,10 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
                     } else {
                         const finalDist = Math.hypot(unit.targetPosition.x - unit.x, unit.targetPosition.z - unit.z);
                         if (!isTowerWallJump && unit.targetPosition && unit.targetPosition.y !== undefined && Math.abs(unit.targetPosition.y - unit.y) > 2.5 + finalDist * 1.5) {
-                            unit.pathFailCount = (unit.pathFailCount || 0) + 1;
-                            if (unit.pathFailCount > 3 && window.abortWorkerWithZzz) {
+                            if (!unit.pathFails) unit.pathFails = [];
+                            unit.pathFails.push(gameFrameCount);
+                            unit.pathFails = unit.pathFails.filter(frame => gameFrameCount - frame <= 180);
+                            if (unit.pathFails.length >= 11 && window.abortWorkerWithZzz) {
                                 window.abortWorkerWithZzz(unit, entities);
                             } else {
                                 unit.path = null;
@@ -4460,12 +4726,17 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
             let isYArrived = true;
             if (unit.targetPosition && unit.targetPosition.y !== undefined && unit.y !== undefined) {
                 isYArrived = Math.abs(unit.targetPosition.y - unit.y) < 1.5;
+                if (unit.state === "attack_ground") isYArrived = true;
+                if (unit.state === "attacking" && unit.weapon) {
+                    const w = WEAPONS[unit.weapon];
+                    if (w && w.range > 2.0) isYArrived = true;
+                }
             }
             if (finalDist < arrivalRadius && isYArrived && unit.timeNearTarget < 3.0) {
                 if (unit.path) {
                     unit.path = null;
                 }
-                if (!["attack_ground", "attacking", "constructing_fetching", "constructing_delivering", "fetching", "returning_payload", "mining", "farming", "worker_fetching", "worker_returning_to_shop_with_materials", "worker_delivering_item", "worker_returning_to_shop", "shop_worker", "loadhouse_peasant_fetching", "loadhouse_peasant_delivering", "woodcutter_walking_to_tree", "woodcutter_walking_to_hut", "woodcutter_delivering", "miner_delivering", "miner_returning", "miner", "farmer", "farmer_walking_to_keep", "farmer_walking_to_farm", "market_worker", "loadhouse_worker", "loadhouse_fetching_horse", "going_home", "training", "siege_training", "wagon_delivering"].includes(unit.state)) {
+                if (!["moving", "fightmove", "attack_ground", "attacking", "constructing_fetching", "constructing_delivering", "fetching", "returning_payload", "mining", "farming", "worker_fetching", "worker_returning_to_shop_with_materials", "worker_delivering_item", "worker_returning_to_shop", "shop_worker", "loadhouse_peasant_fetching", "loadhouse_peasant_delivering", "woodcutter_walking_to_tree", "woodcutter_walking_to_hut", "woodcutter_delivering", "miner_delivering", "miner_returning", "miner", "farmer", "farmer_walking_to_keep", "farmer_walking_to_farm", "market_worker", "loadhouse_worker", "loadhouse_fetching_horse", "going_home", "training", "siege_training", "wagon_delivering"].includes(unit.state)) {
                     unit.targetPosition = null;
                 }
                 if (unit.state === "moving") {
@@ -4541,32 +4812,7 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
                     slopeDeg = Math.atan2(dy, dxz) * (180 / Math.PI);
                 }
                 const cFloorData = getFloorHeight(unit, unit.x, unit.z);
-                let isTowerWallJumpMove = false;
-                if (typeof pathGrid !== "undefined" && localTarget) {
-                    const unitGX = Math.round(unit.x) + 150;
-                    const unitGZ = Math.round(unit.z) + 150;
-                    const tgtGX = Math.round(localTarget.x) + 150;
-                    const tgtGZ = Math.round(localTarget.z) + 150;
-                    if (unitGX >= 0 && unitGX < 300 && unitGZ >= 0 && unitGZ < 300 && tgtGX >= 0 && tgtGX < 300 && tgtGZ >= 0 && tgtGZ < 300) {
-                        const surfsC = pathGrid[unitGZ * 300 + unitGX];
-                        const surfsN = pathGrid[tgtGZ * 300 + tgtGX];
-                        if (surfsC && (unitGX !== tgtGX || unitGZ !== tgtGZ)) {
-                            if (surfsN && surfsC.isWall && surfsN.isWall) {
-                                let nearT = surfsC.isTower || surfsN.isTower;
-                                if (!nearT) {
-                                    for(let ox=-1; ox<=1; ox++) for(let oz=-1; oz<=1; oz++) {
-                                        let s = pathGrid[(unitGZ+oz)*300 + (unitGX+ox)];
-                                        if (s && s.isTower) nearT = true;
-                                    }
-                                }
-                                if (nearT && Math.abs(localTarget.y - unit.y) > 1.2) {
-                                    isTowerWallJumpMove = true;
-                                }
-                            }
-                        }
-
-                    }
-                }
+                let isTowerWallJumpMove = false; // Obsolete hack removed
                 const cTerrain = getTerrainHeight(unit.x, unit.z);
                 const isElevated = unit.y > cTerrain + 1.0;
                 const maxJumpDown = (isAssassin || isTowerWallJumpMove) ? 999.0 : (isElevated && !cFloorData.onWall) ? 12.0 : 1.2;
@@ -4671,7 +4917,7 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
                 const targetAngle = Math.atan2(dx, dz);
                 unit.mesh.rotation.y = targetAngle;
             } else {
-                if (!["attack_ground", "attacking", "constructing_fetching", "constructing_delivering", "fetching", "returning_payload", "mining", "farming", "worker_fetching", "worker_returning_to_shop_with_materials", "worker_delivering_item", "worker_returning_to_shop", "shop_worker", "loadhouse_peasant_fetching", "loadhouse_peasant_delivering", "woodcutter_walking_to_tree", "woodcutter_walking_to_hut", "woodcutter_delivering", "miner_delivering", "miner_returning", "miner", "farmer", "farmer_walking_to_keep", "farmer_walking_to_farm", "market_worker", "loadhouse_worker", "loadhouse_fetching_horse", "going_home", "training", "siege_training", "wagon_delivering"].includes(unit.state)) {
+                if (!["moving", "fightmove", "attack_ground", "attacking", "constructing_fetching", "constructing_delivering", "fetching", "returning_payload", "mining", "farming", "worker_fetching", "worker_returning_to_shop_with_materials", "worker_delivering_item", "worker_returning_to_shop", "shop_worker", "loadhouse_peasant_fetching", "loadhouse_peasant_delivering", "woodcutter_walking_to_tree", "woodcutter_walking_to_hut", "woodcutter_delivering", "miner_delivering", "miner_returning", "miner", "farmer", "farmer_walking_to_keep", "farmer_walking_to_farm", "market_worker", "loadhouse_worker", "loadhouse_fetching_horse", "going_home", "training", "siege_training", "wagon_delivering"].includes(unit.state)) {
                     unit.targetPosition = null;
                 }
                 if (unit.state === "moving") {
@@ -4698,14 +4944,14 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
         let isMountedShortBow = (unit.weapon === "Short Bow" && unit.hasHorse);
         let effectivelyStationary = !intendedMove || isMountedShortBow;
         if (!effectivelyStationary) {
-            if (unit.weapon === "Short Bow" || unit.weapon === "Longbow" || unit.weapon === "Catapult" || unit.weapon === "Trebuchet" || unit.weapon === "Slinger") {
+            if (unit.weapon === "Short Bow" || unit.weapon === "Longbow" || unit.weapon === "Catapult" || unit.weapon === "Trebuchet" || unit.weapon === "Mangonel" || unit.weapon === "Slinger") {
                 unit.timeStationary = 0;
             }
             // Crossbow/Ballista intentionally do not reset reloadTimer, allowing incremental reload
         } else {
             // Wind-up weapons only start accumulating stationary time AFTER cooldown finishes (sequential)
             if (unit.cooldownTimer <= 0) {
-                if (unit.weapon === "Short Bow" || unit.weapon === "Longbow" || unit.weapon === "Catapult" || unit.weapon === "Trebuchet" || unit.weapon === "Slinger") {
+                if (unit.weapon === "Short Bow" || unit.weapon === "Longbow" || unit.weapon === "Catapult" || unit.weapon === "Trebuchet" || unit.weapon === "Mangonel" || unit.weapon === "Slinger") {
                     unit.timeStationary += deltaTime;
                 }
             }
@@ -4715,32 +4961,43 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
                 unit.reloadTimer = Math.min((unit.reloadTimer || 0) + deltaTime, maxRel);
             }
         }
-        if ((unit.weapon === "Catapult" || unit.weapon === "Trebuchet") && unit.mesh) {
+        if ((unit.weapon === "Catapult" || unit.weapon === "Trebuchet" || unit.weapon === "Mangonel") && unit.mesh) {
             const armGroup = unit.mesh.children.find(c => c.name === "catapultArmGroup");
             if (armGroup) {
                 const wStats = WEAPONS[unit.weapon];
                 const fireAnimTime = 0.5;
                 if (unit.cooldownTimer > wStats.cd - fireAnimTime) {
-                    armGroup.rotation.x = -Math.PI / 6 + (Math.PI / 4) * ((unit.cooldownTimer - (wStats.cd - fireAnimTime)) / fireAnimTime);
+                    armGroup.rotation.x = Math.PI / 6; 
                 } else if (unit.cooldownTimer > 0) {
-                    armGroup.rotation.x = -Math.PI / 6;
+                    const progress = 1.0 - (unit.cooldownTimer / (wStats.cd - fireAnimTime));
+                    armGroup.rotation.x = (Math.PI / 6) - (Math.PI * 0.66 * progress);
                 } else {
                     const progress = Math.min(1.0, unit.timeStationary / wStats.prepTime);
-                    armGroup.rotation.x = (-Math.PI / 6) - (Math.PI * 0.6 * progress);
+                    armGroup.rotation.x = (Math.PI / 6) - (Math.PI * 0.66 * progress);
                 }
             }
         }
-        if (unit.mesh && (unit.type === "peasant" || unit.weapon === "Sword" || unit.weapon === "Mace" || unit.weapon === "Axe")) {
+        if (unit.mesh && (unit.type === "peasant" || unit.weapon === "Sword" || unit.weapon === "Mace" || unit.weapon === "Axe" || unit.weapon === "Doppelsoldner")) {
             const wStats = WEAPONS[unit.weapon] || { cd: 1.0 };
             const pivotObj = unit.mesh.children.find(c => c.name === "weaponGroup");
             if (pivotObj) {
                 const defaultRot = (unit.type === "peasant") ? (Math.PI / 6) : 0;
+                let isWorkingAnim = false;
+                if (unit.type === "peasant" && (unit.state === "farming" || unit.state === "chopping")) {
+                    const cycle = (unit.workTimer || 0) % 1.5;
+                    if (cycle > 1.25) {
+                        isWorkingAnim = true;
+                    }
+                }
+
                 if (unit.cooldownTimer > wStats.cd - 0.25 && unit.cooldownTimer <= wStats.cd) {
                     if (unit.type === "peasant") {
                         pivotObj.rotation.x = defaultRot + Math.PI / 4; // Pivot hoe by 45 degrees
                     } else {
                         pivotObj.rotation.x = Math.PI / 2; // Weapon parallel to ground
                     }
+                } else if (isWorkingAnim) {
+                    pivotObj.rotation.x = defaultRot + Math.PI / 4;
                 } else {
                     pivotObj.rotation.x = defaultRot;
                 }
@@ -5029,6 +5286,16 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
         if (unit.weapon === "Assassin") return; // Assassins climb over buildings, so skip circular pushback
         let netPushX = 0, netPushZ = 0;
         let pushCount = 0;
+        let inOpenGate = false;
+        if (unit.radius > 0.4) {
+            for (let i = 0; i < buildings.length; i++) {
+                const e = buildings[i];
+                if (((e.type === "gatehouse" && e.isOpen !== false) || e.type === "tower" || e.type === "tower_tile") && Math.hypot(unit.x - e.x, unit.z - e.z) < (unit.radius + 0.2) && unit.y <= e.y + (e.height || 2.0) - 0.8) {
+                    inOpenGate = true;
+                    break;
+                }
+            }
+        }
         buildings.forEach(b => {
             const bHwX = (b.dimX !== undefined ? b.dimX : ((b.radius || 0.5) * 2)) / 2;
             const bHwZ = (b.dimZ !== undefined ? b.dimZ : ((b.radius || 0.5) * 2)) / 2;
@@ -5039,7 +5306,7 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
             const dz = unit.z - b.z;
             if (dz > cullDistZ || dz < -cullDistZ) return; // Quick cull Z
             const dist = Math.hypot(dx, dz);
-            const isBoxBuilding = BUILDING_TYPES[b.type] !== undefined && b.type !== "wall_column" && b.type !== "keep";
+            const isBoxBuilding = (BUILDING_TYPES[b.type] !== undefined || b.type === "tower_tile") && b.type !== "wall_column" && b.type !== "keep" && b.type !== "tower";
             if (b.isPlanned && unit.type === "king" && unit.faction === b.faction) {
                 let withinBuildRange = false;
                 if (b.type === "gatehouse" || b.type === "wall_column") {
@@ -5115,8 +5382,10 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
                 }
             }
             if (unit.isPhasing) return;
+            if (b.type === "wall_column" && inOpenGate) return;
             if (b.type === "tree" && unit.weapon === "Assassin") return;
             if (b.type === "farm" || b.type === "mine") return;
+            if (b.type === "tower") return; // Physics handled purely by tower_tile now
             let isColliding = false;
             let pushX = 0;
             let pushZ = 0;
@@ -5248,7 +5517,9 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
                     }
                 }
                 const tempRoof = b.y + (b.height || 2.0);
-                if (b.type === "gatehouse" && b.isOpen !== false && unit.y <= tempRoof - 0.8) return; // Allow walking through open gatehouse ground or elevated wall
+                if (b.type === "gatehouse" && b.isOpen !== false && unit.y <= tempRoof - 0.8) return;
+                // Towers allow passage ONLY if the unit is already elevated (on a wall).
+                if (b.type === "tower_tile" && unit.y > getTerrainHeight(unit.x, unit.z) + 0.5 && unit.y <= tempRoof - 0.8) return;
                 if (b.type === "keep" && unit.y < b.y + 0.5) {
                     const angleToUnit = Math.atan2(unit.z - b.z, unit.x - b.x);
                     const doorAngle = b.mesh ? -b.mesh.rotation.y : 0;
@@ -5264,7 +5535,7 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
                     roof = b.y + b.exactHeight + extraH;
                 }
                 let maxStep = b.isRamp ? 1.6 : 0.8;
-                if ((b.type === "tower" || b.type === "gatehouse") && typeof pathGrid !== "undefined") {
+                if ((b.type === "tower_tile" || b.type === "gatehouse") && typeof pathGrid !== "undefined") {
                     const unitGX = Math.round(unit.x) + 150;
                     const unitGZ = Math.round(unit.z) + 150;
                     if (unitGX >= 0 && unitGX < 300 && unitGZ >= 0 && unitGZ < 300) {
@@ -5278,7 +5549,7 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
                 // Trapped unit failsafe: if deep inside the building, handle escape
                 const isWorking = WORKER_STATES.has(unit.state);
                 if ((overlapDist > (unit.radius || 0.2) + Math.min(0.8, (b.radius || 1.0) * 0.5) || pushCount >= 2) && !isWorking) {
-                    if (b.type === "wall_column" || b.type === "wall_ramp" || b.type === "gatehouse" || b.type === "keep") {
+                    if (b.type === "wall_column" || b.type === "wall_ramp" || b.type === "gatehouse" || b.type === "keep" || b.type === "tower_tile") {
                         unit.y = roof;
                     } else {
                         // Find nearest pathable tile
@@ -5364,32 +5635,7 @@ function handleMovementAndCollisions(deltaTime, activeUnits, buildings) {
         // Always apply gravity even if X/Z didn't change so stuck units can fall!
         const finalFloorY = getFloorHeight(unit, unit.x, unit.z).y;
         const isAssassin = unit.weapon === "Assassin";
-        let isTowerWallJumpSnap = false;
-        if (typeof pathGrid !== "undefined" && unit._frameStartX !== undefined && unit._frameStartZ !== undefined) {
-            const startGX = Math.round(unit._frameStartX) + 150;
-            const startGZ = Math.round(unit._frameStartZ) + 150;
-            const nowGX = Math.round(unit.x) + 150;
-            const nowGZ = Math.round(unit.z) + 150;
-            if (startGX >= 0 && startGX < 300 && startGZ >= 0 && startGZ < 300 && nowGX >= 0 && nowGX < 300 && nowGZ >= 0 && nowGZ < 300) {
-                const surfsC = pathGrid[startGZ * 300 + startGX];
-                const surfsN = pathGrid[nowGZ * 300 + nowGX];
-                if (surfsC && (startGX !== nowGX || startGZ !== nowGZ)) {
-                    if (surfsN && surfsC.isWall && surfsN.isWall) {
-                        let nearT = surfsC.isTower || surfsN.isTower;
-                        if (!nearT) {
-                            for(let ox=-1; ox<=1; ox++) for(let oz=-1; oz<=1; oz++) {
-                                let s = pathGrid[(nowGZ+oz)*300 + (nowGX+ox)];
-                                if (s && s.isTower) nearT = true;
-                            }
-                        }
-                        if (nearT && Math.abs(finalFloorY - unit.y) > 1.2) {
-                            isTowerWallJumpSnap = true;
-                        }
-                    }
-                }
-
-            }
-        }
+        let isTowerWallJumpSnap = false; // Obsolete hack removed
         if (unit.y > finalFloorY && !unit.isClimbing) {
             if (isAssassin || isTowerWallJumpSnap) {
                 unit.y = finalFloorY;
@@ -5439,6 +5685,7 @@ function handleCombat(deltaTime, combatants) {
         }
         const isFightMoving = (unit.state === "fightmove") || (unit.state === "attacking" && unit.savedFightMoveDest) || (unit.isAggro && (unit.state === "idle" || unit.state === "wander"));
         const isManuallyMoving = (unit.state === "moving" || unit.state === "training");
+        const isMountedShortBow = (unit.weapon === "Short Bow" && unit.hasHorse);
         const wStats = unit.weapon ? WEAPONS[unit.weapon] : { range: (unit.type === "king" ? 1.3 : 0.9), dmg: (unit.type === "king" ? 25 : 5), cd: 1.0, type: "melee" };
         let target = unit.targetEntity;
         if (target && target.state === "dead") {
@@ -5475,12 +5722,14 @@ function handleCombat(deltaTime, combatants) {
         // Auto-acquisition logic
         if (!target) {
             if (isManuallyMoving) {
-                return; // Direct move commands ignore out-of-range combat targeters
+                if (!isMountedShortBow) {
+                    return; // Direct move commands ignore out-of-range combat targeters
+                }
             }
             if (unit.type === "peasant" && unit.state === "wander" && (unit.id % 10 !== gameFrameCount % 10)) {
                 return; // Throttle idle peasant combat scans to 6Hz (10 frames)
             }
-            if ((unit.weapon === "Catapult" || unit.weapon === "Trebuchet") && !isFightMoving) {
+            if ((unit.weapon === "Catapult" || unit.weapon === "Trebuchet" || unit.weapon === "Mangonel") && !isFightMoving) {
                 return; // Catapult does not auto-target unless fightmoving
             }
             // Pre-calculate baseline seek limit
@@ -5553,25 +5802,28 @@ function handleCombat(deltaTime, combatants) {
         }
         if (target && unit.state !== "attacking") {
             if (isFightMoving) {
-                // Engage and chase
-                unit.savedFightMoveDest = unit.targetPosition ? unit.targetPosition.clone() : (unit.fightMoveDestination ? unit.fightMoveDestination.clone() : new THREE.Vector3(unit.x, unit.y, unit.z));
-                if (unit.weapon === "Catapult" || unit.weapon === "Trebuchet") {
-                    unit.targetEntity = null;
-                    unit.state = "attack_ground";
-                    unit.targetPosition = getPredictedTargetPosition(target);
-                } else {
+                if (isMountedShortBow) {
                     unit.targetEntity = target;
-                    unit.state = "attacking";
-                    unit.isExplicitAttack = false;
+                } else {
+                    // Engage and chase
+                    unit.savedFightMoveDest = unit.targetPosition ? unit.targetPosition.clone() : (unit.fightMoveDestination ? unit.fightMoveDestination.clone() : new THREE.Vector3(unit.x, unit.y, unit.z));
+                    if (unit.weapon === "Catapult" || unit.weapon === "Trebuchet" || unit.weapon === "Mangonel") {
+                        unit.targetEntity = null;
+                        unit.state = "attack_ground";
+                        unit.targetPosition = getPredictedTargetPosition(target);
+                    } else {
+                        unit.targetEntity = target;
+                        unit.state = "attacking";
+                        unit.isExplicitAttack = false;
+                    }
+                    unit.path = null;
+                    unit.pathCooldown = 0;
                 }
-                unit.path = null;
-                unit.pathCooldown = 0;
             } else {
                 // Not fightmoving, but found a target
                 if (unit.type !== "peasant") {
                     unit.targetEntity = target;
                     // Intentionally do NOT change state to "attacking" so idle/moving units won't chase
-                    let isMountedShortBow = (unit.weapon === "Short Bow" && unit.hasHorse);
                     if (!isMountedShortBow) {
                         unit.path = null;
                         unit.pathCooldown = 0;
@@ -5592,7 +5844,7 @@ function handleCombat(deltaTime, combatants) {
             }
         }
         if (inRange) {
-            if (unit.weapon === "Catapult" || unit.weapon === "Trebuchet") {
+            if (unit.weapon === "Catapult" || unit.weapon === "Trebuchet" || unit.weapon === "Mangonel") {
                 unit.mesh.rotation.y = Math.atan2(target.x - unit.x, target.z - unit.z);
             }
             // Check bows/crossbow reload readiness
@@ -5608,30 +5860,59 @@ function handleCombat(deltaTime, combatants) {
             }
             if (unit.cooldownTimer <= 0 && stanceReady) {
                 unit.cooldownTimer = wStats.cd;
-                if (unit.faction === "blue" && gameDifficulty !== "test" && (unit.weapon === "Spear" || unit.weapon === "Pike")) {
-                    unit.kiteTimer = 1.0 + Math.random(); // 1 to 2 seconds of kiting
+                if (unit.faction === "blue" && gameDifficulty !== "test") {
+                    if (unit.weapon === "Spear") {
+                        unit.kiteTimer = 0.8;
+                    } else if (unit.weapon === "Pike" || unit.weapon === "Halberd" || unit.weapon === "Longbow") {
+                        unit.kiteTimer = 2.0;
+                    } else if (unit.weapon === "Short Bow") {
+                        unit.kiteTimer = unit.hasHorse ? 2.0 : 1.0;
+                    }
                 }
                 if (isRanged) {
-                    spawnProjectile(unit, target, wStats.dmg);
+                    if (unit.weapon === "Mangonel") {
+                        for (let i = 0; i < 9; i++) {
+                            spawnProjectile(unit, target, wStats.dmg);
+                        }
+                    } else {
+                        spawnProjectile(unit, target, wStats.dmg);
+                    }
                     if (wStats.type === "crossbow") {
                         unit.reloadTimer = 0;
                     }
-                    if (wStats.type === "bow" || wStats.type === "catapult") {
+                    if (wStats.type === "bow") {
                         unit.timeStationary = 0;
                     }
                 } else {
                     dealDamage(unit, target, wStats.dmg);
                     spawnSlashEffect(target.x, target.y + target.height * 0.5, target.z);
+                    if (unit.weapon === "Doppelsoldner") {
+                        const aoeRange = wStats.range;
+                        for (let i = 0; i < entities.length; i++) {
+                            const e = entities[i];
+                            if (e !== target && e.faction !== unit.faction && e.state !== "dead" && typeof e.health === "number") {
+                                const distToE = Math.hypot(e.x - unit.x, e.y - unit.y, e.z - unit.z);
+                                if (distToE <= aoeRange + unit.radius + (e.radius || 0.5)) {
+                                    dealDamage(unit, e, 15);
+                                    spawnSlashEffect(e.x, e.y + (e.height || 1) * 0.5, e.z);
+                                }
+                            }
+                        }
+                    }
                 }
                 unit.mesh.rotation.y = Math.atan2(target.x - unit.x, target.z - unit.z);
             }
             // Stop chasing if we hit range limit
-            if (unit.state === "attacking") {
-                unit.targetPosition = null;
+            if (unit.state === "attacking" || unit.state === "attack_ground") {
+                if (unit.state === "attacking") {
+                    unit.targetPosition = null;
+                }
                 unit.path = null;
+                unit.inCombatRange = true;
             }
         } else {
             // Out of range: Idle units do NOT chase. Attacking/chasing units DO chase.
+            unit.inCombatRange = false;
             if (unit.state === "attacking") {
                 if (target.y > unit.y + 1.0) {
                     // Try to path onto the wall/building
@@ -5645,6 +5926,7 @@ function handleCombat(deltaTime, combatants) {
 }
 // --- HELPER TO CALCULATE UNIT VELOCITY ---
 function getUnitVelocity(unit) {
+    if (unit.inCombatRange) return { x: 0, z: 0 };
     if (unit.targetPosition && unit.baseSpeed > 0 && unit.state !== "dead") {
         const target = (unit.path && unit.path.length > 0) ? unit.path[0] : unit.targetPosition;
         const dx = target.x - unit.x;
@@ -5702,13 +5984,14 @@ function calculateInterception(attackerPos, targetPos, targetVelocity, projectil
 // --- PROJECTILE SYSTEMS ---
 function spawnProjectile(attacker, target, damage) {
     const arrowGroup = new THREE.Group();
-    const isCatapult = attacker.weapon === "Catapult" || attacker.weapon === "Trebuchet";
-    if (isCatapult) {
+    const isCatapult = attacker.weapon === "Catapult" || attacker.weapon === "Trebuchet" || attacker.weapon === "Mangonel";
+    if (attacker.weapon === "Catapult" || attacker.weapon === "Trebuchet") {
         const boulderRadius = attacker.weapon === "Trebuchet" ? 0.45 : 0.3;
         const boulder = new THREE.Mesh(new THREE.SphereGeometry(boulderRadius, 8, 8), new THREE.MeshStandardMaterial({ color: 0x9e9e9e }));
         arrowGroup.add(boulder);
-    } else if (attacker.weapon === "Slinger") {
-        const rock = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 8), new THREE.MeshStandardMaterial({ color: 0x9e9e9e }));
+    } else if (attacker.weapon === "Slinger" || attacker.weapon === "Mangonel") {
+        const rSize = attacker.weapon === "Mangonel" ? 0.15 : 0.1;
+        const rock = new THREE.Mesh(new THREE.SphereGeometry(rSize, 8, 8), new THREE.MeshStandardMaterial({ color: 0x9e9e9e }));
         arrowGroup.add(rock);
     } else {
         const length = attacker.weapon === "Ballista" ? 1.0 : 0.5;
@@ -5725,7 +6008,7 @@ function spawnProjectile(attacker, target, damage) {
     const startX = attacker.x;
     let startY = attacker.y + attacker.height * 0.7;
     if (attacker.weapon === "Trebuchet") startY = attacker.y + 4.5;
-    else if (attacker.weapon === "Catapult") startY = attacker.y + 2.5;
+    else if (attacker.weapon === "Catapult" || attacker.weapon === "Mangonel") startY = attacker.y + 2.5;
     const startZ = attacker.z;
     arrowGroup.position.set(startX, startY, startZ);
     scene.add(arrowGroup);
@@ -5741,12 +6024,16 @@ function spawnProjectile(attacker, target, damage) {
     if (attacker.weapon === "Slinger") {
         missChance *= 2;
         scatterMax *= 2;
+    } else if (attacker.weapon === "Mangonel") {
+        missChance *= 4;
+        scatterMax *= 4;
     }
     const wStats = WEAPONS[attacker.weapon] || { range: 15 };
     let effectiveDist = dist;
     let arcHeight = 0.8 * (0.2 + Math.random() * 1.3);
     if (attacker.weapon === "Trebuchet") arcHeight = 25.0; // Very high arc for walls
     else if (attacker.weapon === "Catapult") arcHeight = 8.0;
+    else if (attacker.weapon === "Mangonel") arcHeight = 8.0 * (0.8 + Math.random() * 0.4);
     else if (attacker.weapon === "Longbow") arcHeight = 6.0 * (0.2 + Math.random() * 1.3);
     else if (attacker.weapon === "Short Bow" || attacker.weapon === "Slinger") arcHeight = 4.0 * (0.2 + Math.random() * 1.3);
     if (!hasLoS && !isCatapult) {
@@ -5944,10 +6231,10 @@ function updateProjectiles(deltaTime, activeShields) {
                 }
                 // If not, check if it landed on ANY enemy entity (collateral damage)
                 if (!hitEntity) {
-                    const hits = getEntitiesInSplashRadius(p.x, p.z, 0.0);
+                    const hits = getEntitiesInSplashRadius(p.x, p.z, 0.25);
                     for (let j = 0; j < hits.length; j++) {
                         const ent = hits[j].ent;
-                        if (ent.faction && ent.faction !== p.attacker.faction) {
+                        if (ent !== p.attacker && ent.faction && (ent.faction !== p.attacker.faction || p.attacker.weapon === "Mangonel")) {
                             hitEntity = ent;
                             break;
                         }
@@ -6205,14 +6492,6 @@ function processConstructionQueue(activePeasants, keeps, filterFn = null) {
             const cA = getCat(a.b);
             const cB = getCat(b.b);
             if (cA !== cB) return cB - cA;
-            const idxA = a.b.commandIndex || 0;
-            const idxB = b.b.commandIndex || 0;
-            if (idxA !== idxB) return idxA - idxB;
-            if (a.b.type === "wall_ramp" && b.b.type === "wall_ramp") {
-                const hA = a.b.height || 0;
-                const hB = b.b.height || 0;
-                return hB - hA;
-            }
             if (a.b.type === "wall_column" && b.b.type === "wall_column" && keep) {
                 let dA = Math.hypot(a.b.x - keep.x, a.b.z - keep.z);
                 let dB = Math.hypot(b.b.x - keep.x, b.b.z - keep.z);
@@ -6222,6 +6501,14 @@ function processConstructionQueue(activePeasants, keeps, filterFn = null) {
                 let angA = Math.atan2(a.b.z - keep.z, a.b.x - keep.x);
                 let angB = Math.atan2(b.b.z - keep.z, b.b.x - keep.x);
                 return angA - angB;
+            }
+            const idxA = a.b.commandIndex || 0;
+            const idxB = b.b.commandIndex || 0;
+            if (idxA !== idxB) return idxA - idxB;
+            if (a.b.type === "wall_ramp" && b.b.type === "wall_ramp") {
+                const hA = a.b.height || 0;
+                const hB = b.b.height || 0;
+                return hB - hA;
             }
             return 0;
         });
@@ -6459,6 +6746,8 @@ function updateEconomyWorkers(deltaTime, activeUnits, buildings) {
                     }
                 } else if (farmer.state === "farming") {
                     farmer.workTimer += deltaTime;
+                    farmer.cooldownTimer = (farmer.cooldownTimer || 0) + deltaTime;
+                    if (farmer.cooldownTimer > 1.0) farmer.cooldownTimer = 0;
                     let cycleTime = (b && b.isFertile) ? 20.0 : 60.0;
                     if (farmer.workTimer >= cycleTime) { // 20s or 60s cycle based on fertility
                         farmer.state = "farmer_walking_to_keep";
@@ -6557,6 +6846,8 @@ function updateEconomyWorkers(deltaTime, activeUnits, buildings) {
                     }
                 } else if (woodcutter.state === "chopping") {
                     woodcutter.workTimer += deltaTime;
+                    woodcutter.cooldownTimer = (woodcutter.cooldownTimer || 0) + deltaTime;
+                    if (woodcutter.cooldownTimer > 1.0) woodcutter.cooldownTimer = 0;
                     if (woodcutter.workTimer >= 3.0) { // 3s to chop
                         if (woodcutter.targetTree && woodcutter.targetTree.state !== "dead") {
                             triggerDeath(woodcutter.targetTree, null); // chop down tree
@@ -6665,7 +6956,11 @@ function updateEconomyWorkers(deltaTime, activeUnits, buildings) {
             // If at least 2/3 miners present, run mining timer
             if (minersPresentCount >= 2) {
                 b.workTimer = (b.workTimer || 0) + deltaTime;
-                if (b.workTimer >= 20.0) {
+                let mineTime = 20.0;
+                if (b.mineResourceType === "stone") mineTime = 13.33333; // +50% speed
+                else if (b.mineResourceType === "gold") mineTime = 6.66666; // +200% speed
+                
+                if (b.workTimer >= mineTime) {
                     b.workTimer = 0;
                     b.storedResources = Math.min(100, (b.storedResources || 0) + 20);
                 }
@@ -7279,8 +7574,15 @@ function getHorseStats(faction) {
         if (e.faction === faction && !e.isDead) {
             if (e.type === "soldier" && e.hasHorse) used++;
             if (e.type === "loadhouse" && e.hasHorse) used++;
+            if (e.type === "peasant" && e.state === "training" && e.trainingConfig && e.trainingConfig.hasHorse) used++;
         }
     });
+    const sq = soldierTrainingQueue[faction];
+    if (sq) {
+        sq.forEach(q => {
+            if (q.hasHorse) used++;
+        });
+    }
     return { cap, used };
 }
 function findNearestTree(x, z) {
@@ -7423,36 +7725,45 @@ window.toggleArmorLock = function() {
         btn.innerText = window.armorLockState ? "\uD83D\uDD12" : "\uD83D\uDD13";
     }
 };
-window.trainMercenary = function(weapon) {
+window.trainMercenary = function(weapon, e) {
     const b = selectedEntities.find(e => e.type === "mercenary_post" && e.faction === "red" && !e.isPlanned);
     if (!b) return;
-    let goldCost = 0;
-    if (weapon === "Grunt") goldCost = 30;
-    else if (weapon === "Thug") goldCost = 177;
-    else if (weapon === "Brute") goldCost = 400;
-    else if (weapon === "Slinger") goldCost = 75;
-    else if (weapon === "Spy") goldCost = 100;
-    else if (weapon === "Assassin") goldCost = 500;
-    else if (weapon === "RoyalKnight") goldCost = 1777;
+    let baseGoldCost = 0;
+    if (weapon === "Grunt") baseGoldCost = 30;
+    else if (weapon === "Thug") baseGoldCost = 177;
+    else if (weapon === "Brute") baseGoldCost = 400;
+    else if (weapon === "Slinger") baseGoldCost = 75;
+    else if (weapon === "Spy") baseGoldCost = 100;
+    else if (weapon === "Assassin") baseGoldCost = 500;
+    else if (weapon === "RoyalKnight") baseGoldCost = 1777;
+    else if (weapon === "Doppelsoldner") baseGoldCost = 1000;
     else return;
-    if (resources.gold < goldCost) {
-        showStatusLog("Missing Gold! Required: " + goldCost + "g");
-        return;
+    
+    const numToTrain = e ? (e.altKey ? 50 : (e.shiftKey ? 10 : 1)) : 1;
+    let trainedCount = 0;
+    for (let i = 0; i < numToTrain; i++) {
+        if (resources.gold < baseGoldCost) {
+            if (trainedCount === 0) showStatusLog("Missing Gold! Required: " + baseGoldCost + "g");
+            break;
+        }
+        resources.gold -= baseGoldCost;
+        soldierTrainingQueue["red"].push({
+            weapon: weapon,
+            armors: [],
+            hasHorse: false,
+            goldCost: baseGoldCost,
+            barracksId: b.id
+        });
+        trainedCount++;
     }
-    resources.gold -= goldCost;
-    soldierTrainingQueue["red"].push({
-        weapon: weapon,
-        armors: [],
-        hasHorse: false,
-        goldCost: goldCost,
-        barracksId: b.id
-    });
-    updateBarracksQueueUI();
-    showStatusLog(weapon + " queued for recruitment!");
-    updateUI();
-    updateSelectionHUD();
+    if (trainedCount > 0) {
+        updateBarracksQueueUI();
+        showStatusLog(trainedCount + " " + weapon + " queued for recruitment!");
+        updateUI();
+        updateSelectionHUD();
+    }
 };
-function trainUnitFromSelectedBarracks(weapon) {
+function trainUnitFromSelectedBarracks(weapon, e) {
     const b = selectedEntities.find(e => e.type === "barracks" && e.faction === "red");
     if (!b) {
         showStatusLog("No player barracks selected!");
@@ -7469,54 +7780,71 @@ function trainUnitFromSelectedBarracks(weapon) {
     if (hasLeather) armors.push("leather");
     if (hasChain) armors.push("chain");
     if (hasPlate) armors.push("plate");
-    // 1. Verify training cost (Gold)
-    const goldCost = UNIT_GOLD_COSTS[weapon] || 0;
-    if (resources.gold < goldCost) {
-        showStatusLog("Missing Gold! Required: " + goldCost + "g");
-        return;
-    }
-    // 2. Verify Barracks Weapon stock
-    if ((b.inventory[weapon] || 0) < 1) {
-        showStatusLog("Missing " + weapon + " weapon inside Barracks inventory!");
-        return;
-    }
-    // 3. Verify Barracks Armor stock
-    const finalArmors = [];
-    for (let aKey of armors) {
-        if ((b.inventory[aKey] || 0) < 1) {
-            if (window.armorLockState) {
-                showStatusLog("Missing " + ARMORS[aKey].name + " armor inside Barracks inventory!");
-                return;
-            } else {
-                continue; // Unlocked: skip missing armor
+    
+    const numToTrain = e ? (e.altKey ? 50 : (e.shiftKey ? 10 : 1)) : 1;
+    let trainedCount = 0;
+    let queuedHorses = 0;
+    
+    for (let i = 0; i < numToTrain; i++) {
+        // 1. Verify training cost (Gold)
+        const goldCost = UNIT_GOLD_COSTS[weapon] || 0;
+        if (resources.gold < goldCost) {
+            if (trainedCount === 0) showStatusLog("Missing Gold! Required: " + goldCost + "g");
+            break;
+        }
+        // 2. Verify Barracks Weapon stock
+        if ((b.inventory[weapon] || 0) < 1) {
+            if (trainedCount === 0) showStatusLog("Missing " + weapon + " weapon inside Barracks inventory!");
+            break;
+        }
+        // 3. Verify Barracks Armor stock
+        const finalArmors = [];
+        let missingArmor = false;
+        for (let aKey of armors) {
+            if ((b.inventory[aKey] || 0) < 1) {
+                if (window.armorLockState) {
+                    if (trainedCount === 0) showStatusLog("Missing " + ARMORS[aKey].name + " armor inside Barracks inventory!");
+                    missingArmor = true;
+                    break;
+                } else {
+                    continue; // Unlocked: skip missing armor
+                }
+            }
+            finalArmors.push(aKey);
+        }
+        if (missingArmor) break;
+        // 4. Verify Horse stock
+        if (hasHorse) {
+            const stats = getHorseStats("red");
+            if (stats.used + queuedHorses >= stats.cap) {
+                if (trainedCount === 0) showStatusLog("No available horses! Build more Stables.");
+                break;
             }
         }
-        finalArmors.push(aKey);
+        
+        // Deduct weapons, gold, and horse
+        resources.gold -= goldCost;
+        b.inventory[weapon]--;
+        finalArmors.forEach(aKey => b.inventory[aKey]--);
+        if (hasHorse) queuedHorses++;
+        
+        // Queue soldier training
+        soldierTrainingQueue["red"].push({
+            weapon: weapon,
+            armors: finalArmors,
+            hasHorse: hasHorse,
+            goldCost: goldCost,
+            barracksId: b.id
+        });
+        trainedCount++;
     }
-    // 4. Verify Horse stock
-    if (hasHorse) {
-        const stats = getHorseStats("red");
-        if (stats.used >= stats.cap) {
-            showStatusLog("No available horses! Build more Stables.");
-            return;
-        }
+    
+    if (trainedCount > 0) {
+        updateBarracksQueueUI();
+        showStatusLog(trainedCount + " Soldier(s) queued for training at Barracks!");
+        updateUI();
+        updateSelectionHUD();
     }
-    // Deduct weapons, gold, and horse
-    resources.gold -= goldCost;
-    b.inventory[weapon]--;
-    finalArmors.forEach(aKey => b.inventory[aKey]--);
-    // Queue soldier training
-    soldierTrainingQueue["red"].push({
-        weapon: weapon,
-        armors: finalArmors,
-        hasHorse: hasHorse,
-        goldCost: goldCost,
-        barracksId: b.id
-    });
-    updateBarracksQueueUI();
-    showStatusLog("Soldier queued for training at Barracks!");
-    updateUI();
-    updateSelectionHUD();
 }
 window.cancelMilitaryQueue = function(faction) {
     const queue = soldierTrainingQueue[faction];
@@ -7542,13 +7870,14 @@ function updateBarracksQueueUI() {
     if (el) el.innerText = soldierTrainingQueue["red"].length;
     const weaponCounts = {
         "Spear": 0, "Pike": 0, "Halberd": 0, "Poleaxe": 0, "Axe": 0,
-        "Sword": 0, "Mace": 0, "ShortBow": 0, "Longbow": 0, "Crossbow": 0, "Grunt": 0, "Thug": 0, "Brute": 0, "Slinger": 0, "Spy": 0, "Assassin": 0
+        "Sword": 0, "Mace": 0, "Short Bow": 0, "Longbow": 0, "Crossbow": 0, "Grunt": 0, "Thug": 0, "Brute": 0, "Slinger": 0, "Spy": 0, "Assassin": 0, "RoyalKnight": 0, "Doppelsoldner": 0
     };
     soldierTrainingQueue["red"].forEach(q => {
         if (weaponCounts[q.weapon] !== undefined) weaponCounts[q.weapon]++;
     });
     for (let w in weaponCounts) {
-        const qEl = document.getElementById("queue-" + w);
+        const idStr = w === "Short Bow" ? "ShortBow" : w;
+        const qEl = document.getElementById("queue-" + idStr);
         if (qEl) {
             qEl.innerText = weaponCounts[w] > 0 ? "+" + weaponCounts[w] : "";
         }
@@ -7593,7 +7922,7 @@ window.cancelSiegeQueue = function(faction) {
     updateSelectionHUD();
     updateSiegeShopQueueUI();
 };
-function trainSiegeUnitFromSelectedShop(type) {
+function trainSiegeUnitFromSelectedShop(type, e) {
     const b = selectedEntities.find(e => e.type === "siegeshop" && e.faction === "red");
     if (!b) {
         showStatusLog("No player siege shop selected!");
@@ -7601,22 +7930,41 @@ function trainSiegeUnitFromSelectedShop(type) {
     }
     const cost = SIEGE_UNIT_COSTS[type];
     if (!cost) return;
-    if (resources.gold < cost.gold) { showStatusLog("Missing Gold! Required: " + cost.gold + "g"); return; }
-    if (resources.wood < cost.wood) { showStatusLog("Missing Wood! Required: " + cost.wood); return; }
-    if (resources.iron < cost.iron) { showStatusLog("Missing Iron! Required: " + cost.iron); return; }
-    resources.gold -= cost.gold;
-    resources.wood -= cost.wood;
-    resources.iron -= cost.iron;
-    siegeTrainingQueue["red"].push({
-        type: type,
-        peasantsNeeded: cost.peasants,
-        peasantsGathered: 0,
-        shopId: b.id
-    });
-    updateSiegeShopQueueUI();
-    showStatusLog(type + " queued for construction!");
-    updateUI();
-    updateSelectionHUD();
+    
+    const numToTrain = e ? (e.altKey ? 50 : (e.shiftKey ? 10 : 1)) : 1;
+    let trainedCount = 0;
+    
+    for (let i = 0; i < numToTrain; i++) {
+        if (resources.gold < cost.gold) {
+            if (trainedCount === 0) showStatusLog("Missing Gold! Required: " + cost.gold + "g");
+            break;
+        }
+        if (resources.wood < cost.wood) {
+            if (trainedCount === 0) showStatusLog("Missing Wood! Required: " + cost.wood);
+            break;
+        }
+        if (resources.iron < cost.iron) {
+            if (trainedCount === 0) showStatusLog("Missing Iron! Required: " + cost.iron);
+            break;
+        }
+        resources.gold -= cost.gold;
+        resources.wood -= cost.wood;
+        resources.iron -= cost.iron;
+        siegeTrainingQueue["red"].push({
+            type: type,
+            peasantsNeeded: cost.peasants,
+            peasantsGathered: 0,
+            shopId: b.id
+        });
+        trainedCount++;
+    }
+    
+    if (trainedCount > 0) {
+        updateSiegeShopQueueUI();
+        showStatusLog(trainedCount + " " + type + "(s) queued for construction!");
+        updateUI();
+        updateSelectionHUD();
+    }
 }
 function applyEquipmentStats(peasant, config) {
     peasant.weapon = config.weapon;
@@ -7625,7 +7973,7 @@ function applyEquipmentStats(peasant, config) {
     const base = BASE_STATS.soldier;
     const weaponConfig = WEAPONS[config.weapon] || WEAPONS["Sword"];
     let totalHpMod = weaponConfig.hpMod || 0;
-    let totalSpeedMod = weaponConfig.speedMod;
+    let totalSpeedMod = weaponConfig.speedMod || 0;
     let totalArmorMod = base.armor;
     config.armors.forEach(aKey => {
         const a = ARMORS[aKey];
@@ -7656,6 +8004,11 @@ function applyEquipmentStats(peasant, config) {
         peasant.health = 500;
         peasant.armor = 5;
         peasant.speed = 2.0 + (peasant.hasHorse ? 1.625 : 0.0);
+    } else if (config.weapon === "Doppelsoldner") {
+        peasant.maxHealth = 177;
+        peasant.health = 177;
+        peasant.armor = 4;
+        peasant.speed = 2.5;
     } else if (config.weapon === "Assassin") {
         peasant.maxHealth += 7;
         peasant.health = peasant.maxHealth;
@@ -7707,6 +8060,7 @@ function applyCommandToUnit(unit, cmd) {
     unit.targetPosition = cmd.targetPosition ? cmd.targetPosition.clone() : null;
     unit.targetEntity = cmd.targetEntity;
     unit.isExplicitAttack = (cmd.state === "attacking" || cmd.state === "attack_ground");
+    unit.inCombatRange = false;
     unit.fightMoveDestination = cmd.fightMoveDestination ? cmd.fightMoveDestination.clone() : null;
     if (cmd.timeStationary !== undefined) unit.timeStationary = cmd.timeStationary;
 }
@@ -7749,8 +8103,76 @@ function convertPeasantToSoldier(peasant, barracks) {
     const finalZ = barracks.z + Math.sin(angle) * 4.5;
     peasant.targetPosition = new THREE.Vector3(finalX, getTerrainHeight(finalX, finalZ), finalZ);
     showStatusLog("Trained: " + config.weapon + " (" + config.armors.join("+") + ")");
-    updateUI();
+        updateUI();
 }
+
+window.disbandUnit = function(id) {
+    const ent = entities.find(e => e.id === id);
+    if (!ent || ent.faction !== "red" || ent.type === "peasant" || ent.type === "king" || BUILDING_TYPES[ent.type]) return;
+    performDisband(ent);
+    updateSelectionHUD();
+};
+
+window.disbandSelectedUnits = function() {
+    const toDisband = selectedEntities.filter(ent => ent.faction === "red" && ent.type !== "peasant" && ent.type !== "king" && !BUILDING_TYPES[ent.type]);
+    toDisband.forEach(ent => performDisband(ent));
+    updateSelectionHUD();
+};
+
+function performDisband(ent) {
+    const pct = ent.health / ent.maxHealth;
+    const config = { weapon: ent.weapon, armors: [...(ent.armors || [])], hasHorse: ent.hasHorse };
+    const disbandGoods = (config.weapon || config.armors.length > 0 || config.hasHorse) ? config : null;
+    const isSelected = selectedEntities.includes(ent);
+    
+    // Create new peasant (will be added to the end of entities array)
+    createEntity("peasant", ent.faction, ent.x, ent.z, false, ent.homeBuilding);
+    const peasant = entities[entities.length - 1];
+    peasant.maxHealth = 50;
+    peasant.health = Math.max(1, Math.floor(50 * pct));
+    peasant.sillyName = ent.sillyName || peasant.sillyName;
+    peasant.spawnTime = ent.spawnTime || peasant.spawnTime;
+    
+    if (disbandGoods) {
+        peasant.state = "returning_payload"; // intercepting our custom payload logic
+        peasant.disbandGoods = disbandGoods;
+        const b = findNearestBarracks(peasant.x, peasant.z, peasant.faction);
+        if (b) {
+            peasant.targetPosition = new THREE.Vector3(b.x, getTerrainHeight(b.x, b.z), b.z);
+            peasant.targetBuilding = b;
+        } else {
+            peasant.state = "wander";
+        }
+    } else {
+        peasant.state = "wander";
+    }
+    
+    // Remove old soldier silently
+    ent.state = "dead";
+    ent.isDead = true;
+    selectedEntities = selectedEntities.filter(e => e !== ent);
+    needsPathGridUpdate = true;
+    if (ent.mesh) scene.remove(ent.mesh);
+    
+    if (ent.homeBuilding && ent.homeBuilding.spawnedPeasants) {
+        ent.homeBuilding.spawnedPeasants = ent.homeBuilding.spawnedPeasants.filter(p => p !== ent);
+    }
+    
+    const idx = entities.indexOf(ent);
+    if (idx > -1) {
+        // Deferred array removal to prevent iteration crashes during game loop
+        ent.isDisbanded = true;
+        setTimeout(() => {
+            const i = entities.indexOf(ent);
+            if (i > -1) entities.splice(i, 1);
+        }, 0);
+    }
+    
+    if (isSelected) {
+        selectedEntities.push(peasant);
+    }
+}
+
 // --- BUILDING PLACEMENT CONTROLS ---
 function startPlacement(type) {
     if (placementMode) cancelPlacement();
@@ -8185,7 +8607,7 @@ function onMouseDown(e) {
                             pathCooldown: 0,
                             timeNearTarget: 0
                         };
-                        if (unit.weapon === "Short Bow" || unit.weapon === "Longbow" || unit.weapon === "Catapult" || unit.weapon === "Trebuchet" || unit.weapon === "Slinger") {
+                        if (unit.weapon === "Short Bow" || unit.weapon === "Longbow" || unit.weapon === "Catapult" || unit.weapon === "Trebuchet" || unit.weapon === "Mangonel" || unit.weapon === "Slinger") {
                             cmd.timeStationary = 0;
                         }
                         enqueueOrExecute(unit, e, cmd);
@@ -8198,6 +8620,7 @@ function onMouseDown(e) {
         }
         // Deselect if only buildings are selected
         if (selectedEntities.length > 0) {
+            console.log("selectedEntities baseSpeed:", selectedEntities.map(e => e.baseSpeed));
             const hasMobileUnit = selectedEntities.some(ent => ent.baseSpeed > 0);
             if (!hasMobileUnit) {
                 selectedEntities.forEach(ent => {
@@ -8236,8 +8659,27 @@ function onMouseDown(e) {
                 if (hitEnt.isPlanned) {
                     pt.y = getTerrainHeight(pt.x, pt.z);
                 } else {
-                    pt.x = intersects[0].point.x;
-                    pt.z = intersects[0].point.z;
+                    if (hitEnt.type === "tower" && hitEnt.childTiles) {
+                        let closestTile = null;
+                        let minDist = Infinity;
+                        hitEnt.childTiles.forEach(tid => {
+                            const tile = entities.find(e => e.id === tid);
+                            if (tile) {
+                                const d = Math.hypot(tile.x - intersects[0].point.x, tile.z - intersects[0].point.z);
+                                if (d < minDist) { minDist = d; closestTile = tile; }
+                            }
+                        });
+                        if (closestTile) {
+                            pt.x = closestTile.x;
+                            pt.z = closestTile.z;
+                        } else {
+                            pt.x = intersects[0].point.x;
+                            pt.z = intersects[0].point.z;
+                        }
+                    } else {
+                        pt.x = intersects[0].point.x;
+                        pt.z = intersects[0].point.z;
+                    }
                     pt.y = hitEnt.y + (hitEnt.height || 6.0);
                 }
             } else if (hitEnt && (hitEnt.type === "wall_column" || hitEnt.type === "wall_ramp")) {
@@ -8274,7 +8716,44 @@ function onMouseMove(e) {
     window.mouseX = e.clientX;
     window.mouseY = e.clientY;
     if (isRightDrag) {
-        const pt = getTerrainIntersection(e.clientX, e.clientY);
+        let pt = null;
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2(
+            (e.clientX / window.innerWidth) * 2 - 1,
+            -(e.clientY / window.innerHeight) * 2 + 1
+        );
+        raycaster.setFromCamera(mouse, camera);
+        const checkMeshes = entities.filter(ent => ent.state !== "dead" && !ent.isPlanned && ent.mesh && (ent.type === "wall_column" || ent.type === "wall_ramp" || ent.type === "gatehouse" || ent.type === "keep" || ent.type === "tower")).map(ent => ent.mesh);
+        const intersects = raycaster.intersectObjects(checkMeshes, true);
+        
+        if (intersects.length > 0) {
+            let root = intersects[0].object;
+            while (root.parent && root.parent !== scene) root = root.parent;
+            const hitEnt = entities.find(ent => ent.mesh === root);
+            if (hitEnt) {
+                pt = intersects[0].point.clone();
+                if (hitEnt.type === "tower" && hitEnt.childTiles) {
+                    let closestTile = null;
+                    let minDist = Infinity;
+                    hitEnt.childTiles.forEach(tid => {
+                        const tile = entities.find(e => e.id === tid);
+                        if (tile) {
+                            const d = Math.hypot(tile.x - pt.x, tile.z - pt.z);
+                            if (d < minDist) { minDist = d; closestTile = tile; }
+                        }
+                    });
+                    if (closestTile) {
+                        pt.x = closestTile.x;
+                        pt.z = closestTile.z;
+                    }
+                }
+                pt.y = hitEnt.y + (hitEnt.blocks ? hitEnt.blocks.length : hitEnt.height || 6.0);
+            }
+        }
+        if (!pt) {
+            pt = getTerrainIntersection(e.clientX, e.clientY);
+        }
+        
         if (pt) {
             const last = rightDragPath[rightDragPath.length - 1];
             if (!last || Math.hypot(last.x - pt.x, last.z - pt.z) >= 1.0) {
@@ -8465,11 +8944,10 @@ function onMouseUp(e) {
                         }
                         cmd.targetEntity = null;
                     } else if (rightDragTargetEntity.faction !== "red") {
-                        if (unit.weapon === "Catapult" || unit.weapon === "Trebuchet") {
+                        if (unit.weapon === "Catapult" || unit.weapon === "Trebuchet" || unit.weapon === "Mangonel") {
                             cmd.state = "attack_ground";
                             cmd.targetPosition = getPredictedTargetPosition(rightDragTargetEntity);
                             cmd.targetEntity = null;
-                            cmd.timeStationary = 0;
                             cmd.timeStationary = 0;
                         } else {
                             cmd.state = "attacking";
@@ -8518,7 +8996,7 @@ function onMouseUp(e) {
                             }
                         }
                     } else if (rightDragTargetEntity.faction !== "red") {
-                        if (unit.weapon === "Catapult" || unit.weapon === "Trebuchet") {
+                        if (unit.weapon === "Catapult" || unit.weapon === "Trebuchet" || unit.weapon === "Mangonel") {
                             cmd.state = "attack_ground";
                             cmd.targetPosition = getPredictedTargetPosition(rightDragTargetEntity);
                             cmd.timeStationary = 0;
@@ -8933,15 +9411,39 @@ function runAI(deltaTime) {
         const b = blueBarracks[Math.floor(Math.random() * blueBarracks.length)];
         const p = bluePeasants.find(e => e.state === "wander");
         if (p && b) {
-            p.state = "training";
-            p.targetBarracks = b;
-            const validWeapons = Object.keys(WEAPONS).filter(w => w !== "Ballista" && w !== "Catapult" && w !== "Trebuchet");
-            const rWeapon = validWeapons[Math.floor(Math.random() * validWeapons.length)];
-            p.trainingConfig = { weapon: rWeapon, armors: [] };
-            const angle = Math.random() * Math.PI * 2;
-            const rx = b.x + Math.cos(angle) * 1.5;
-            const rz = b.z + Math.sin(angle) * 1.5;
-            p.targetPosition = new THREE.Vector3(rx, getTerrainHeight(rx, rz), rz);
+            const roll = Math.random();
+            if (roll < 0.07) {
+                p.isDead = true;
+                p.state = "dead";
+                if (p.mesh) scene.remove(p.mesh);
+                if (p.selectionRing) scene.remove(p.selectionRing);
+                const types = ["siege_catapult", "siege_ballista", "siege_trebuchet", "siege_shield", "siege_mangonel"];
+                const u = createEntity(types[Math.floor(Math.random() * types.length)], "blue", b.x + 2, b.z + 2);
+                u.state = "idle";
+            } else {
+                p.state = "training";
+                p.targetBarracks = b;
+                if (roll < 0.25) {
+                    const mercenaries = ["Grunt", "Slinger", "Spy", "Thug", "Brute", "Assassin", "Doppelsoldner", "RoyalKnight"];
+                    p.trainingConfig = { weapon: mercenaries[Math.floor(Math.random() * mercenaries.length)], armors: [], hasHorse: false };
+                } else {
+                    const validWeapons = ["Spear", "Pike", "Halberd", "Poleaxe", "Axe", "Sword", "Mace", "Short Bow", "Longbow", "Crossbow"];
+                    const rWeapon = validWeapons[Math.floor(Math.random() * validWeapons.length)];
+                    const rArmor = Math.random();
+                    let armors = [];
+                    if (rArmor < 0.2) armors = [];
+                    else if (rArmor < 0.4) armors = ["cloth"];
+                    else if (rArmor < 0.6) armors = ["cloth", "leather"];
+                    else if (rArmor < 0.8) armors = ["cloth", "leather", "chain"];
+                    else armors = ["cloth", "leather", "chain", "plate"];
+                    const hasHorse = Math.random() < 0.2;
+                    p.trainingConfig = { weapon: rWeapon, armors: armors, hasHorse: hasHorse };
+                }
+                const angle = Math.random() * Math.PI * 2;
+                const rx = b.x + Math.cos(angle) * 1.5;
+                const rz = b.z + Math.sin(angle) * 1.5;
+                p.targetPosition = new THREE.Vector3(rx, getTerrainHeight(rx, rz), rz);
+            }
         }
     }
     // Attack Waves
@@ -8962,47 +9464,75 @@ function runAI(deltaTime) {
         }
     }
 }
-function spawnHardBotWave(count) {
+function spawnHardBotUnit() {
     const blueKeep = entities.find(e => e.type === "keep" && e.faction === "blue");
     if (!blueKeep) return;
-    for (let i = 0; i < count; i++) {
-        const siegeChance = gameDifficulty === "easy" ? 0.025 : 0.1;
-        const isSiege = Math.random() < siegeChance;
-        if (isSiege) {
-            const types = ["siege_catapult", "siege_ballista", "siege_trebuchet", "siege_shield"];
-            const u = createEntity(types[Math.floor(Math.random() * types.length)], "blue", blueKeep.x, blueKeep.z + 15);
-            u.isWaveUnit = true;
+    const siegeChance = gameDifficulty === "easy" ? 0.025 : 0.1;
+    const isSiege = Math.random() < siegeChance;
+    if (isSiege) {
+        const types = ["siege_catapult", "siege_ballista", "siege_trebuchet", "siege_shield", "siege_mangonel"];
+        const u = createEntity(types[Math.floor(Math.random() * types.length)], "blue", blueKeep.x + 8, blueKeep.z);
+        u.isWaveUnit = "building";
+        u.state = "idle";
+    } else {
+        const u = createEntity("soldier", "blue", blueKeep.x + 8, blueKeep.z);
+        let config = { weapon: "Sword", armors: [], hasHorse: false };
+        if (Math.random() < 0.25) {
+            const mercenaries = ["Grunt", "Slinger", "Spy", "Thug", "Brute", "Assassin", "Doppelsoldner", "RoyalKnight"];
+            config.weapon = mercenaries[Math.floor(Math.random() * mercenaries.length)];
         } else {
-            const u = createEntity("soldier", "blue", blueKeep.x, blueKeep.z + 15);
-            const r = Math.random();
-            const config = { weapon: "Sword", armors: [], hasHorse: false };
-            if (r < 0.15) { config.weapon = "Sword"; config.armors = ["cloth", "leather", "chain", "plate"]; config.hasHorse = true; } // Knight
-            else if (r < 0.3) { config.weapon = "Mace"; config.armors = ["cloth", "leather", "chain", "plate"]; config.hasHorse = false; } // Maceman
-            else if (r < 0.45) { config.weapon = "Pike"; config.armors = ["cloth", "leather", "chain", "plate"]; config.hasHorse = false; } // Pikeman
-            else if (r < 0.6) { config.weapon = "Spear"; config.armors = ["cloth", "leather"]; config.hasHorse = false; } // Light Spearman
-            else if (r < 0.75) { config.weapon = "Crossbow"; config.armors = ["cloth", "leather", "chain", "plate"]; config.hasHorse = false; } // Crossbowman
-            else { config.weapon = "Longbow"; config.armors = ["cloth", "leather"]; config.hasHorse = false; } // Longbowman
-            if (gameDifficulty === "easy" && Math.random() < 0.5) {
-                config.armors = [];
-            }
-            applyEquipmentStats(u, config);
-            u.isWaveUnit = true;
+            const validWeapons = ["Spear", "Pike", "Halberd", "Poleaxe", "Axe", "Sword", "Mace", "Short Bow", "Longbow", "Crossbow"];
+            config.weapon = validWeapons[Math.floor(Math.random() * validWeapons.length)];
+            const rArmor = Math.random();
+            if (rArmor < 0.2) config.armors = [];
+            else if (rArmor < 0.4) config.armors = ["cloth"];
+            else if (rArmor < 0.6) config.armors = ["cloth", "leather"];
+            else if (rArmor < 0.8) config.armors = ["cloth", "leather", "chain"];
+            else config.armors = ["cloth", "leather", "chain", "plate"];
+            config.hasHorse = Math.random() < 0.2;
         }
+        if (gameDifficulty === "easy" && Math.random() < 0.5) {
+            config.armors = [];
+        }
+        applyEquipmentStats(u, config);
+        u.isWaveUnit = "building";
+        u.state = "idle";
     }
 }
 function runHardModeAI(deltaTime) {
     if (isGameOver) return;
+
+    if (pendingHardBotSpawns > 0) {
+        hardBotSpawnTimer -= deltaTime;
+        if (hardBotSpawnTimer <= 0) {
+            spawnHardBotUnit();
+            pendingHardBotSpawns--;
+            const waveDuration = gameDifficulty === "easy" ? 120.0 : 60.0;
+            hardBotSpawnTimer = waveDuration / hardBotWaveCount; 
+        }
+    }
+
     // Wave Spawning
     hardBotWaveTimer -= deltaTime;
     if (hardBotWaveTimer <= 0) {
         hardBotWaveTimer = gameDifficulty === "easy" ? 120.0 : 60.0;
-        spawnHardBotWave(hardBotWaveCount);
+        
+        entities.forEach(u => {
+            if (u.faction === "blue" && u.isWaveUnit === "building") {
+                u.isWaveUnit = true;
+            }
+        });
+        
+        pendingHardBotSpawns = hardBotWaveCount;
+        hardBotSpawnTimer = 0;
+        hardBotAiTimer = 0;
+
         if (gameDifficulty === "medium" || gameDifficulty === "easy") {
             hardBotWaveCount += 1;
         } else {
             hardBotWaveCount += 2;
         }
-        showStatusLog("A hostile wave is approaching!");
+        showStatusLog("A hostile wave is approaching!", "warning");
     }
     // AI Targeting Logic
     hardBotAiTimer -= deltaTime;
@@ -9010,7 +9540,7 @@ function runHardModeAI(deltaTime) {
         hardBotAiTimer = 10.0 + Math.random() * 10.0;
         const redKeep = entities.find(e => e.type === "keep" && e.faction === "red");
         entities.forEach(u => {
-            if (u.faction === "blue" && u.state !== "dead" && (u.isWaveUnit || u.type.startsWith("siege_"))) {
+            if (u.faction === "blue" && u.state !== "dead" && u.isWaveUnit !== "building" && (u.isWaveUnit === true || u.type.startsWith("siege_"))) {
                 let target = null;
                 if (u.hasHorse && redKeep) {
                     const blueKeep = entities.find(e => e.type === "keep" && e.faction === "blue");
@@ -9044,7 +9574,7 @@ function runHardModeAI(deltaTime) {
                     // Walls or buildings
                     const bldgs = entities.filter(e => e.faction === "red" && e.state !== "dead" && (e.type === "wall_column" || e.type === "gatehouse" || e.type === "house" || e.type === "barracks"));
                     if (bldgs.length > 0) target = bldgs[Math.floor(Math.random() * bldgs.length)];
-                } else if (u.type === "siege_catapult" || u.type === "siege_trebuchet" || u.type === "siege_ballista") {
+                } else if (u.type === "siege_catapult" || u.type === "siege_trebuchet" || u.type === "siege_ballista" || u.type === "siege_mangonel") {
                     target = redKeep;
                 } else if (u.type === "siege_shield" && redKeep) {
                     let frontmostRanged = null;
@@ -9181,6 +9711,31 @@ function forceUpdateUI() {
     });
     // Sync Resource Numbers
     const ledger = getLedger("red");
+    // Update Market Panel Quantities
+    const marketList = document.getElementById("market-list");
+    if (marketList) {
+        Object.keys(ledger).forEach(res => {
+            const el = document.getElementById("mkt-inv-" + res.replace(/\s+/g, "_"));
+            if (el) {
+                el.innerText = "(" + ledger[res].spendable + ")";
+            }
+        });
+        const nonRawKeys = ["Spear", "Pike", "Halberd", "Poleaxe", "Axe", "Sword", "Mace", "Short Bow", "Longbow", "Crossbow", "cloth", "leather", "chain", "plate", "horse"];
+        nonRawKeys.forEach(res => {
+            const el = document.getElementById("mkt-inv-" + res.replace(/\s+/g, "_"));
+            if (el) {
+                let targetType = res === "horse" ? "stables" : "barracks";
+                let available = 0;
+                entities.forEach(e => {
+                    if (e.type === targetType && e.faction === "red" && e.state !== "dead" && !e.isPlanned) {
+                        available += (e.inventory[res] || 0);
+                    }
+                });
+                el.innerText = "(" + available + ")";
+            }
+        });
+    }
+
     const elGold = document.getElementById("res-gold");
     if (elGold) {
         elGold.innerText = ledger.gold.spendable;
@@ -9344,7 +9899,7 @@ function toggleAggro() {
         }
     });
     const targetState = (aggroOnCount > 0 && aggroOffCount === 0) ? false : true;
-    selectedEntities.forEach(ent => {
+              selectedEntities.forEach(ent => {
         if ((ent.baseSpeed > 0 || ent.speed > 0 || ent.type === "peasant") && ent.faction === "red") {
             ent.isAggro = targetState;
         }
@@ -9462,6 +10017,7 @@ const WEAPON_SVGS = {
     "Spy": `<span class="btn-icon" style="font-size: 16px;">🕵️</span>`,
     "Assassin": `<span class="btn-icon" style="font-size: 16px;">🥷</span>`,
     "RoyalKnight": `<span class="btn-icon" style="font-size: 16px;">👑</span>`,
+    "Doppelsoldner": `<span class="btn-icon" style="font-size: 16px;">&#x2694;</span>`,
     "Peasant": `<svg class="weapon-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="#f5d0b5" stroke="#8d6e63" stroke-width="1"/><path d="M8,22 L8,14 Q12,12 16,14 L16,22" fill="#a1887f" stroke="#5d4037" stroke-width="1"/></svg>`,
     "King": `<svg class="weapon-icon" viewBox="0 0 24 24"><path d="M4,20 L4,10 L8,14 L12,8 L16,14 L20,10 L20,20 Z" fill="#ffd700" stroke="#b8860b" stroke-width="1"/></svg>`,
     "Shield": `<span class="btn-icon" style="font-size: 16px;">🟨</span>`,
@@ -9534,6 +10090,8 @@ function updateSelectionHUD() {
         const siegeHeader = document.getElementById("siegeshop-header-controls");
         const mktHeader = document.getElementById("market-header-controls");
         const actionHeaderTitle = document.querySelector(".action-header h3");
+        const finePrint = document.getElementById("market-fine-print");
+        if (finePrint) finePrint.style.display = "none";
         if (defaultTabs) defaultTabs.style.display = "flex";
         if (barHeader) barHeader.style.display = "none";
         if (siegeHeader) siegeHeader.style.display = "none";
@@ -9575,6 +10133,8 @@ function updateSelectionHUD() {
     const siegeHeader = document.getElementById("siegeshop-header-controls");
     const mktHeader = document.getElementById("market-header-controls");
     const actionHeaderTitle = document.querySelector(".action-header h3");
+        const finePrint = document.getElementById("market-fine-print");
+        if (finePrint) finePrint.style.display = "none";
     if (defaultTabs) defaultTabs.style.display = "flex";
     if (barHeader) barHeader.style.display = "none";
     if (siegeHeader) siegeHeader.style.display = "none";
@@ -9628,7 +10188,7 @@ function updateSelectionHUD() {
                 // Show weapon groups
                 html += `<div style="font-weight: bold; margin-bottom: 5px; color: #3e2723; width: 100%;">Filter by Unit Type:</div>`;
                 wKeys.forEach(w => {
-                    html += `<button onpointerdown="filterSelectionByWeapon(event, '${w}')" class="wood-btn barracks-train-btn" title="Click: Isolate ${w}&#10;Shift-Click: Remove ${w}">
+                    html += `<button onmousedown="filterSelectionByWeapon(event, '${w}')" class="wood-btn barracks-train-btn" title="Click: Isolate ${w}&#10;Shift-Click: Remove ${w}">
                         <div class="train-label">${w}</div>
                         <div class="train-icons">
                             ${getWeaponSVG(w)}
@@ -9660,7 +10220,7 @@ function updateSelectionHUD() {
                             return part;
                         }).join('');
                     }
-                    html += `<button onpointerdown="filterSelectionByArmor(event, '${a}')" class="wood-btn barracks-train-btn" title="Click: Isolate ${a}&#10;Shift-Click: Remove ${a}">
+                    html += `<button onmousedown="filterSelectionByArmor(event, '${a}')" class="wood-btn barracks-train-btn" title="Click: Isolate ${a}&#10;Shift-Click: Remove ${a}">
                         <div class="train-label" style="font-size: 12px; line-height: 1.1; white-space: normal; overflow: hidden; max-height: 20px;">${displayA}</div>
                         <div class="train-icons">
                             ${getWeaponSVG(wKeys[0])}
@@ -9684,6 +10244,8 @@ function updateSelectionHUD() {
             if (groupBar && !first.isPlanned) groupBar.style.display = "flex";
             if (rightControl) rightControl.style.display = "none";
             if (barHeader && !first.isPlanned) barHeader.style.display = "flex";
+            const armorCtrl = document.getElementById("barracks-armor-controls");
+            if (armorCtrl) armorCtrl.style.display = (first.type === "mercenary_post") ? "none" : "flex";
             if (!first.isPlanned) {
                 // Sync inventory numbers
                 const keys = ["Spear", "Pike", "Halberd", "Poleaxe", "Axe", "Sword", "Mace", "ShortBow", "Longbow", "Crossbow", "cloth", "leather", "chain", "plate", "horse"];
@@ -9715,6 +10277,8 @@ function updateSelectionHUD() {
             if (groupMerc && !first.isPlanned) groupMerc.style.display = "flex";
             if (rightControl) rightControl.style.display = "none";
             if (barHeader && !first.isPlanned) barHeader.style.display = "flex";
+            const armorCtrl = document.getElementById("barracks-armor-controls");
+            if (armorCtrl) armorCtrl.style.display = (first.type === "mercenary_post") ? "none" : "flex";
             if (!first.isPlanned) {
                 updateBarracksQueueUI();
             }
@@ -9757,6 +10321,14 @@ function updateSelectionHUD() {
             if (siegeHeader) siegeHeader.style.display = "none";
             if (mktHeader && !first.isPlanned) mktHeader.style.display = "flex";
             if (actionHeaderTitle) actionHeaderTitle.innerText = "Market Trade";
+            if (finePrint && !first.isPlanned) {
+                finePrint.style.display = "inline";
+                if (window.currentAutoTradeItem) {
+                    finePrint.innerText = "Hold Shift(x10) or Alt(x50) to adjust faster. Auto-trade checks once per second.";
+                } else {
+                    finePrint.innerText = "Click on item for autobuy/sell. Shift x10. Alt x50.";
+                }
+            }
             if (groupCiv) groupCiv.style.display = "none";
             if (groupMil) groupMil.style.display = "none";
             if (groupWalls) groupWalls.style.display = "none";
@@ -9804,59 +10376,95 @@ function updateSelectionHUD() {
                     const displayRes = res.charAt(0).toUpperCase() + res.slice(1);
                     window.autoTradeSettings = window.autoTradeSettings || {};
                     const s = window.autoTradeSettings[res] || { autoBuy: false, autoSell: false, buyAmount: 20, sellAmount: 21 };
+                    const emoji = typeof getItemEmoji === "function" ? getItemEmoji(res) : "";
+                    let initialAmt = 0;
+                    const isRawRes = ["food", "wood", "iron", "stone", "premium_food", "brew", "furniture", "gem", "gold"].includes(res);
+                    if (isRawRes) {
+                        let ldg = getLedger("red");
+                        if (ldg[res]) initialAmt = ldg[res].spendable;
+                    } else {
+                        let tType = res === "horse" ? "stables" : "barracks";
+                        entities.forEach(e => {
+                            if (e.type === tType && e.faction === "red" && e.state !== "dead" && !e.isPlanned) {
+                                initialAmt += (e.inventory && e.inventory[res]) || 0;
+                            }
+                        });
+                    }
                     html += `
                         <div style="display:flex; flex-direction:column; width:100%; height:100%; background:rgba(0,0,0,0.1); padding:8px; border-radius:4px; border: 1px solid rgba(0,0,0,0.2); box-sizing:border-box;">
                             
                             <div style="display:flex; align-items:center; margin-bottom:8px; width:100%;">
-                                <strong style="color:#3e2723; font-size:16px; min-width: 150px;">${displayRes} Auto-Trade</strong>
+                                <strong style="color:#3e2723; font-size:16px; min-width: 150px;">
+                                    ${emoji} ${displayRes} <span id="mkt-inv-${res.replace(/\s+/g, '_')}" style="margin-left: 4px; color: #5d4037; font-weight: normal;">(${initialAmt})</span>
+                                </strong>
                                 <div style="display:flex; flex:1; justify-content: space-around; align-items:center; gap: 10px;">
                                     <div style="display:flex; align-items:center; gap:4px;">
-                                        <div onpointerdown="toggleAutoTrade('${res}', 'buy'); event.preventDefault();" style="display:flex; align-items:center; gap:4px; font-size:14px; cursor:pointer;">
+                                        <div onclick="toggleAutoTrade('${res}', 'buy'); event.preventDefault();" style="display:flex; align-items:center; gap:4px; font-size:14px; cursor:pointer;">
                                             <input type="checkbox" ${s.autoBuy ? 'checked' : ''} style="width:16px; height:16px; pointer-events:none;">
                                             Auto Buy to:
                                         </div>
                                         <div style="display:flex; align-items:center; gap:4px;">
-                                            <button onpointerdown="adjustAutoTradeAmount(event, '${res}', 'buy', -1)" class="wood-btn-gold" style="padding:2px 6px;">-</button>
+                                            <button onclick="adjustAutoTradeAmount(event, '${res}', 'buy', -1)" class="wood-btn-gold" style="padding:2px 6px;">-</button>
                                             <span style="width:30px; text-align:center;">${s.buyAmount}</span>
-                                            <button onpointerdown="adjustAutoTradeAmount(event, '${res}', 'buy', 1)" class="wood-btn-gold" style="padding:2px 6px;">+</button>
+                                            <button onclick="adjustAutoTradeAmount(event, '${res}', 'buy', 1)" class="wood-btn-gold" style="padding:2px 6px;">+</button>
                                         </div>
                                     </div>
 
                                     <div style="display:flex; align-items:center; gap:4px;">
-                                        <div onpointerdown="toggleAutoTrade('${res}', 'sell'); event.preventDefault();" style="display:flex; align-items:center; gap:4px; font-size:14px; cursor:pointer;">
+                                        <div onclick="toggleAutoTrade('${res}', 'sell'); event.preventDefault();" style="display:flex; align-items:center; gap:4px; font-size:14px; cursor:pointer;">
                                             <input type="checkbox" ${s.autoSell ? 'checked' : ''} style="width:16px; height:16px; pointer-events:none;">
                                             Auto Sell above:
                                         </div>
                                         <div style="display:flex; align-items:center; gap:4px;">
-                                            <button onpointerdown="adjustAutoTradeAmount(event, '${res}', 'sell', -1)" class="wood-btn-gold" style="padding:2px 6px;">-</button>
+                                            <button onclick="adjustAutoTradeAmount(event, '${res}', 'sell', -1)" class="wood-btn-gold" style="padding:2px 6px;">-</button>
                                             <span style="width:30px; text-align:center;">${s.sellAmount}</span>
-                                            <button onpointerdown="adjustAutoTradeAmount(event, '${res}', 'sell', 1)" class="wood-btn-gold" style="padding:2px 6px;">+</button>
+                                            <button onclick="adjustAutoTradeAmount(event, '${res}', 'sell', 1)" class="wood-btn-gold" style="padding:2px 6px;">+</button>
                                         </div>
                                     </div>
                                 </div>
-                                <button onpointerdown="closeAutoTradeMenu()" class="wood-btn-gold" style="padding:2px 8px; margin-left: 10px;">Back</button>
+                                <button onclick="closeAutoTradeMenu()" class="wood-btn-gold" style="padding:2px 8px; margin-left: 10px;">Back</button>
                             </div>
-                            <div style="font-size:10px; color:#5d4037; font-style:italic;">Hold Shift(x10) or Alt(x50) to adjust faster. Auto-trade checks once per second.</div>
+                            
                         </div>
                     `;
                 } else {
-                    for (let res of activeKeys) {
+                                        for (let res of activeKeys) {
                         const price = marketPrices[res];
                         const displayRes = res.charAt(0).toUpperCase() + res.slice(1);
+                        const emoji = typeof getItemEmoji === "function" ? getItemEmoji(res) : "";
+                        let initialAmt = 0;
+                        const isRawRes = ["food", "wood", "iron", "stone", "premium_food", "brew", "furniture", "gem", "gold"].includes(res);
+                        if (isRawRes) {
+                            let ldg = getLedger("red");
+                            if (ldg[res]) initialAmt = ldg[res].spendable;
+                        } else {
+                            let tType = res === "horse" ? "stables" : "barracks";
+                            entities.forEach(e => {
+                                if (e.type === tType && e.faction === "red" && e.state !== "dead" && !e.isPlanned) {
+                                    initialAmt += (e.inventory && e.inventory[res]) || 0;
+                                }
+                            });
+                        }
                         html += `
-                            <div style="display:flex; flex-direction:column; background:rgba(0,0,0,0.1); padding:4px; border-radius:4px; align-items:center; border: 1px solid rgba(0,0,0,0.2);">
-                                <div style="width:100%; text-align:center; cursor:pointer;" onpointerdown="openAutoTradeMenu('${res}')">
-                                    <strong style="margin-bottom:4px; color:#3e2723; font-size:14px;">${displayRes}</strong>
+                            <div style="display:flex; flex: 1 1 120px; flex-direction:column; background:rgba(0,0,0,0.1); padding:4px; border-radius:4px; align-items:center; border: 1px solid rgba(0,0,0,0.2);">
+                                <div style="width:100%; text-align:center; cursor:pointer;" onclick="openAutoTradeMenu('${res}')">
+                                    <strong style="margin-bottom:4px; color:#3e2723; font-size:14px;">
+                                        ${emoji} ${displayRes} <span id="mkt-inv-${res.replace(/\s+/g, '_')}" style="margin-left: 4px; color: #5d4037; font-weight: normal;">(${initialAmt})</span>
+                                    </strong>
                                 </div>
                                 <div style="display:flex; gap:4px; width: 100%; justify-content: space-between;">
-                                    <button onpointerdown="tradeMarket(event, '${res}', 'buy')" class="wood-btn-gold" style="padding:4px; font-size:12px; flex:1;">Buy (${price.buy}g)</button>
-                                    <button onpointerdown="tradeMarket(event, '${res}', 'sell')" class="wood-btn-gold" style="padding:4px; font-size:12px; flex:1;">Sell (${price.sell}g)</button>
+                                    <button onclick="tradeMarket(event, '${res}', 'buy')" class="wood-btn-gold" style="padding:4px; font-size:12px; flex:1;">Buy (${price.buy}g)</button>
+                                    <button onclick="tradeMarket(event, '${res}', 'sell')" class="wood-btn-gold" style="padding:4px; font-size:12px; flex:1;">Sell (${price.sell}g)</button>
                                 </div>
                             </div>
                         `;
                     }
                 }
-                listEl.innerHTML = html;
+                let currentState = (window.currentMarketTab || "resources") + "_" + (window.currentAutoTradeItem || "none");
+                if (listEl.dataset.renderedState !== currentState) {
+                    listEl.innerHTML = html;
+                    listEl.dataset.renderedState = currentState;
+                }
             }
         }
     }
@@ -9869,7 +10477,7 @@ function updateSelectionHUD() {
     if (first.type === "soldier") {
         let soldierName = "SOLDIER";
         if (first.weapon) {
-            const wNameMap = {
+                        const wNameMap = {
                 "Spear": "SPEARMAN",
                 "Pike": "PIKEMAN",
                 "Axe": "AXEMAN",
@@ -10040,6 +10648,9 @@ function updateSelectionHUD() {
                     <div class="stat-row"><span>Attack Range:</span><span>🎯 ${wStats.range}</span></div>
                     <div class="stat-row"><span>Attack Cooldown:</span><span>⏱️ ${wStats.cd}s</span></div>
                 `;
+                if (wStats.prepTime > 0) {
+                    detailsHtml += `<div class="stat-row"><span>Windup Time:</span><span>⏳ ${wStats.prepTime}s</span></div>`;
+                }
             }
             let displayState = first.state.toUpperCase();
             if (first.type === "peasant" && first.state === "wander") displayState = "IDLE";
@@ -10052,7 +10663,7 @@ function updateSelectionHUD() {
             if (first.type === "peasant") {
                 detailsHtml += `
                     <div style="margin-top: 15px;">
-                        <button onpointerdown="killEntity(${first.id})" style="width:100%; padding:8px; background: #d32f2f; color: white; border: 1px solid #b71c1c; cursor: pointer; font-weight: bold; border-radius: 4px;">SELF-DESTRUCT</button>
+                        <button onmousedown="killEntity(${first.id})" style="width:100%; padding:8px; background: #d32f2f; color: white; border: 1px solid #b71c1c; cursor: pointer; font-weight: bold; border-radius: 4px;">SELF-DESTRUCT</button>
                     </div>
                 `;
             }
@@ -10073,9 +10684,9 @@ function updateSelectionHUD() {
                 const mode = first.gateMode || "AUTO";
                 detailsHtml += `
                     <div style="margin-top: 10px; display: flex; gap: 5px;">
-                        <button onpointerdown="toggleGatehouse(${first.id}, 'AUTO')" style="flex:1; padding:5px; background: ${mode === 'AUTO' ? '#2196f3' : '#333'};">AUTO</button>
-                        <button onpointerdown="toggleGatehouse(${first.id}, 'OPEN')" style="flex:1; padding:5px; background: ${mode === 'OPEN' ? '#4caf50' : '#333'};">OPEN</button>
-                        <button onpointerdown="toggleGatehouse(${first.id}, 'CLOSED')" style="flex:1; padding:5px; background: ${mode === 'CLOSED' ? '#f44336' : '#333'};">CLOSED</button>
+                        <button onmousedown="toggleGatehouse(${first.id}, 'AUTO')" style="flex:1; padding:5px; background: ${mode === 'AUTO' ? '#2196f3' : '#333'};">AUTO</button>
+                        <button onmousedown="toggleGatehouse(${first.id}, 'OPEN')" style="flex:1; padding:5px; background: ${mode === 'OPEN' ? '#4caf50' : '#333'};">OPEN</button>
+                        <button onmousedown="toggleGatehouse(${first.id}, 'CLOSED')" style="flex:1; padding:5px; background: ${mode === 'CLOSED' ? '#f44336' : '#333'};">CLOSED</button>
                     </div>
                 `;
             }
@@ -10084,14 +10695,14 @@ function updateSelectionHUD() {
                 detailsHtml += `<div class="stat-row"><strong>Barracks Storage Stock:</strong></div>`;
                 for (let k in first.inventory) {
                     if (first.inventory[k] > 0) {
-                        detailsHtml += `<div class="stat-row"><span>${k}:</span><span>📦 ${first.inventory[k]}</span></div>`;
+                        detailsHtml += `<div class="stat-row"><span>${k}:</span><span>${first.inventory[k]}</span></div>`;
                     }
                 }
             } else if (first.type === "mine") {
                 const stock = first.storedResources || 0;
                 detailsHtml += `
-                    <div class="stat-row"><span>ResourceType:</span><span>⛏️ ${(first.mineResourceType || "gold").toUpperCase()}</span></div>
-                    <div class="stat-row"><span>Mine Storage:</span><span>📦 ${stock} / 100</span></div>
+                    <div class="stat-row"><span>ResourceType:</span><span>⛏️ </span></div>
+                    <div class="stat-row"><span>Mine Storage:</span><span>📦  / 100</span></div>
                 `;
             } else if (["poleturner", "gruntshop", "blacksmith", "fletcher", "knightarms", "tailor", "armorer", "bakery", "brewery", "carpenter", "jeweler"].includes(first.type)) {
                 const activeProd = WORKSHOP_PRODS[first.type][first.activeProductIdx || 0];
@@ -10155,7 +10766,7 @@ function updateSelectionHUD() {
                 detailsHtml += `
                     <div style="margin-top: 10px; display: flex; align-items: center; justify-content: space-between;">
                         <span style="font-size: 14px; font-weight: bold; color: #3e2723;">Use Horse:</span>
-                        <button onpointerdown="toggleLoadhouseHorse(${first.id})" class="wood-btn-gold" style="padding: 4px 8px; flex: 0 0 auto; background: ${horseBtnColor}; color: white; border: 1px solid #2e1d15;">${horseBtnText}</button>
+                        <button onmousedown="toggleLoadhouseHorse(${first.id})" class="wood-btn-gold" style="padding: 4px 8px; flex: 0 0 auto; background: ${horseBtnColor}; color: white; border: 1px solid #2e1d15;">${horseBtnText}</button>
                     </div>
                 `;
             }
@@ -10176,7 +10787,15 @@ function updateSelectionHUD() {
         if (first.isPlanned && first.faction === "red") {
             detailsHtml += `
                 <div style="margin-top:10px;">
-                    <button class="wood-btn-gold" style="background:#b71c1c; color:white; border-color:#5d4037;" onpointerdown="cancelPlannedBuilding(${first.id})">Cancel Construction</button>
+                    <button class="wood-btn-gold" style="background:#b71c1c; color:white; border-color:#5d4037;" onmousedown="cancelPlannedBuilding(${first.id})">Cancel Construction</button>
+                </div>
+            `;
+        }
+        if (first.type !== "peasant" && !BUILDING_TYPES[first.type] && first.faction === "red" && first.type !== "king") {
+            detailsHtml += `
+                <div style="margin-top: 15px; text-align: center;">
+                    . . .<br>. . .<br>. . .<br>
+                    <button onmousedown="disbandUnit(${first.id})" style="width:100%; padding:8px; background: #d32f2f; color: white; border: 1px solid #b71c1c; cursor: pointer; font-weight: bold; border-radius: 4px;">DISBAND</button>
                 </div>
             `;
         }
@@ -10196,6 +10815,35 @@ function updateSelectionHUD() {
         const hpPercent = (avgHp / avgMaxHp) * 100;
         const selDet2 = document.getElementById("selection-details");
         if (selDet2) {
+            let breakdownHtml = `<div style="margin-top: 10px; font-weight: bold;">Unit Breakdown:</div>`;
+            let typeCounts = {};
+            let hasDisbandable = false;
+            selectedEntities.forEach(ent => {
+                let w = ent.weapon || (ent.type === "peasant" ? "Peasant" : (ent.type === "king" ? "King" : ent.type));
+                if (w === "siege_shield") w = "Shield";
+                if (w === "siege_ballista") w = "Ballista";
+                if (w === "siege_catapult") w = "Catapult";
+                if (w === "siege_trebuchet") w = "Trebuchet";
+                if (!typeCounts[w]) typeCounts[w] = 0;
+                typeCounts[w]++;
+                if (ent.faction === "red" && ent.type !== "peasant" && ent.type !== "king" && !BUILDING_TYPES[ent.type]) {
+                    hasDisbandable = true;
+                }
+            });
+            for (let t in typeCounts) {
+                breakdownHtml += `<div class="stat-row"><span>${t}:</span><span>${typeCounts[t]}</span></div>`;
+            }
+
+            let disbandHtml = "";
+            if (hasDisbandable) {
+                disbandHtml = `
+                    <div style="margin-top: 15px; text-align: center;">
+                        . . .<br>. . .<br>. . .<br>
+                        <button onmousedown="disbandSelectedUnits()" style="width:100%; padding:8px; background: #d32f2f; color: white; border: 1px solid #b71c1c; cursor: pointer; font-weight: bold; border-radius: 4px;">DISBAND ALL</button>
+                    </div>
+                `;
+            }
+
             selDet2.innerHTML = `
                 <div class="health-bar-container">
                     <div class="health-bar-fill" style="width: ${hpPercent}%"></div>
@@ -10204,6 +10852,8 @@ function updateSelectionHUD() {
                 <div style="margin-top: 10px;">
                     <div class="stat-row"><span>Selected Units:</span><span>👥 ${selectedEntities.length}</span></div>
                 </div>
+                ${breakdownHtml}
+                ${disbandHtml}
             `;
         }
     }
@@ -10266,7 +10916,11 @@ window.filterSelectionByArmor = function(e, aStr) {
     updateSelectionHUD();
 };
 window.cancelPlannedBuilding = function(id) {
-    const ent = entities.find(e => e.id === id);
+    let ent = entities.find(e => e.id === id);
+    if (ent && ent.type === "tower_tile" && ent.parentId) {
+        let parent = entities.find(e => e.id === ent.parentId);
+        if (parent) ent = parent;
+    }
     if (ent && ent.isPlanned && ent.faction === "red") {
         const base = BUILDING_TYPES[ent.type];
         triggerDeath(ent, null);
@@ -10349,6 +11003,20 @@ function restartGame() {
     globalFoodTimer = 20.0;
     starvationTimer = 1.0;
     cancelPlacement();
+    
+    // Regrow the forest
+    growForest();
+    buildingGridDirty = true;
+    
+    // Reset global settings
+    window.autoTradeSettings = {};
+    window.currentMarketTab = "resources";
+    window.currentAutoTradeItem = null;
+    window.workshopPreferences = {};
+    window.armorLockState = false;
+    const lockBtn = document.getElementById("btn-armor-lock");
+    if (lockBtn) lockBtn.innerText = "\uD83D\uDD13";
+
     document.getElementById("game-over-screen").style.display = "none";
     document.getElementById("start-screen").style.display = "flex";
     updateUI();
@@ -10695,17 +11363,6 @@ function gameLoop(timestamp) {
                                 triggerDeath(drawEntity, null);
                             }
                         }
-                    } else {
-                        let drawEntity = pop;
-                        if (pop.state === "siege_pilot") {
-                            let parentSiege = entities.find(e => e.type.startsWith("siege_") && e.state !== "dead" && e.pilots && e.pilots.includes(pop));
-                            if (parentSiege) drawEntity = parentSiege;
-                        }
-                        let dmg = Math.max(1, Math.floor((drawEntity.maxHealth || drawEntity.maxHp || 50) * 0.10));
-                        drawEntity.health -= dmg;
-                        if (drawEntity.health <= 0 && drawEntity.state !== "dead") {
-                            triggerDeath(drawEntity, null);
-                        }
                     }
                 }
             }
@@ -10908,6 +11565,16 @@ function gameLoop(timestamp) {
 // Deal Damage
 function dealDamage(attacker, victim, amount) {
     if (!victim || victim.state === "dead" || victim.isGroundTarget) return;
+
+    if (victim.type === "tower_tile" && victim.parentId) {
+        let parentTower = entities.find(e => e.id === victim.parentId);
+        if (parentTower && parentTower.state !== "dead") {
+            victim = parentTower;
+        } else {
+            return;
+        }
+    }
+
     if (attacker && attacker.weapon) {
         const wStats = WEAPONS[attacker.weapon];
         const isStone = (victim.material === "stone" || victim.type === "keep" || victim.type === "wall_column" || victim.type === "gatehouse" || victim.type === "wall_ramp");
@@ -10975,11 +11642,18 @@ window.killEntity = function(id) {
 };
 // Death Trigger
 function triggerDeath(victim, killer) {
+    if (victim.state === "dead") return;
     victim.state = "dead";
     refundBlueprintResources(victim);
     victim.isDead = true;
     if (victim.pilots) {
         victim.pilots.forEach(p => triggerDeath(p, killer));
+    }
+    if (victim.type === "tower" && victim.childTiles) {
+        victim.childTiles.forEach(tileId => {
+            let tile = entities.find(e => e.id === tileId);
+            if (tile && tile.state !== "dead") triggerDeath(tile, killer);
+        });
     }
     if (victim.baseSpeed === 0) {
         buildingGridDirty = true;
@@ -11022,7 +11696,7 @@ function triggerDeath(victim, killer) {
     } else {
         showStatusLog((victim.type || "Entity").toUpperCase() + " was destroyed!");
     }
-    updateUI();
+        updateUI();
 }
 // Particles
 function spawnSmoke(x, y, z) {
@@ -11194,6 +11868,7 @@ function updateParticles(deltaTime) {
 }
 window.currentMarketTab = "resources";
 window.setMarketTab = function(tab) {
+    window.currentAutoTradeItem = null;
     window.currentMarketTab = tab;
     const tabs = ["resources", "luxuries", "weapons", "armor"];
     tabs.forEach(t => {
@@ -11214,12 +11889,12 @@ window.openAutoTradeMenu = function(res) {
     if (!window.autoTradeSettings[res]) {
         window.autoTradeSettings[res] = { autoBuy: false, autoSell: false, buyAmount: 20, sellAmount: 21 };
     }
-    updateUI();
+        updateUI();
 };
 
 window.closeAutoTradeMenu = function() {
     window.currentAutoTradeItem = null;
-    updateUI();
+        updateUI();
 };
 
 window.toggleAutoTrade = function(res, type) {
@@ -11227,7 +11902,10 @@ window.toggleAutoTrade = function(res, type) {
     if (!s) return;
     if (type === 'buy') s.autoBuy = !s.autoBuy;
     if (type === 'sell') s.autoSell = !s.autoSell;
-    updateUI();
+        updateUI();
+    const el = document.getElementById("market-list");
+    if (el) el.dataset.renderedState = "";
+    if (typeof updateSelectionHUD === "function") updateSelectionHUD();
 };
 
 window.adjustAutoTradeAmount = function(event, res, type, delta) {
@@ -11244,7 +11922,10 @@ window.adjustAutoTradeAmount = function(event, res, type, delta) {
         s.sellAmount = Math.max(0, s.sellAmount + delta * mult);
         if (s.sellAmount <= s.buyAmount) s.buyAmount = Math.max(0, s.sellAmount - 1);
     }
-    updateUI();
+        updateUI();
+    const el = document.getElementById("market-list");
+    if (el) el.dataset.renderedState = "";
+    if (typeof updateSelectionHUD === "function") updateSelectionHUD();
 };
 
 window.handleAutoTrade = function() {
@@ -11329,7 +12010,6 @@ window.tradeMarket = function(event, item, action, overrideMultiplier = null) {
             }
             showStatusLog(`Bought ${toBuy} ${item} for ${toBuy * price.buy}g`);
             updateUI();
-            updateSelectionHUD();
         } else {
             showStatusLog("Not enough gold to buy " + item);
         }
@@ -11363,7 +12043,6 @@ window.tradeMarket = function(event, item, action, overrideMultiplier = null) {
             resources.gold += toSell * price.sell;
             showStatusLog(`Sold ${toSell} ${item} for ${toSell * price.sell}g`);
             updateUI();
-            updateSelectionHUD();
         } else {
             showStatusLog("Not enough " + item + " to sell");
         }
@@ -11441,7 +12120,7 @@ function getWallPoints(startPt, endPt, mode) {
         const radius = Math.max(1, Math.min(5, Math.round(Math.hypot(ex - sx, ez - sz))));
         for (let x = sx - radius; x <= sx + radius; x++) {
             for (let z = sz - radius; z <= sz + radius; z++) {
-                if (Math.abs(Math.hypot(x - sx, z - sz) - radius) <= 0.5) {
+                if (Math.hypot(x - sx, z - sz) <= radius + 0.3) {
                     addPt(x, z);
                 }
             }
@@ -11518,7 +12197,7 @@ function updateWallGhosts(startPt, endPt) {
     });
     const matColor = material === "wood" ? 0xd2a679 : 0x00ff00;
     const mat = new THREE.MeshBasicMaterial({ color: matColor, transparent: true, opacity: 0.4 });
-    const blockingBuildings = entities.filter(o => BUILDING_TYPES[o.type] && o.type !== "keep" && o.type !== "gatehouse" && o.type !== "wall_column" && o.type !== "wall_ramp");
+    const blockingBuildings = entities.filter(o => BUILDING_TYPES[o.type] && o.type !== "keep" && o.type !== "gatehouse" && o.type !== "wall_column" && o.type !== "wall_ramp" && o.type !== "tower");
     const gatehouses = entities.filter(o => o.type === "gatehouse" && !o.isPlanned);
     if (wallDrawMode === "gatehouse" || wallDrawMode === "tower") {
         let minX = Math.min(Math.round(startPt.x), Math.round(endPt.x));
@@ -11727,7 +12406,16 @@ function updateWallGhosts(startPt, endPt) {
                 geo.computeVertexNormals();
             }
         }
-        const oldWall = entities.find(o => (o.type === "wall_column" || o.type === "gatehouse") && !o.isPlanned && o.x === p.x && o.z === p.z);
+        const oldWall = entities.find(o => {
+            if (o.isPlanned) return false;
+            if (o.type === "wall_column" || o.type === "gatehouse") {
+                return o.x === p.x && o.z === p.z;
+            }
+            if (o.type === "tower" && o.footprint) {
+                return o.footprint.some(f => Math.abs(f.x - p.x) < 0.5 && Math.abs(f.z - p.z) < 0.5);
+            }
+            return false;
+        });
         let pMat = mat;
         if (blockingBuilding || blockingGatehouse) {
             pMat = mat.clone();
@@ -11863,13 +12551,32 @@ function commitWallDraw(startPt, endPt) {
             return Math.max(minX - 0.5, o.x - hw) < Math.min(maxX + 0.5, o.x + hw) - 0.05 &&
                    Math.max(minZ - 0.5, o.z - hd) < Math.min(maxZ + 0.5, o.z + hd) - 0.05;
         });
-        const allOverlaps = entities.filter(o => (o.type === "wall_column" || o.type === "wall_ramp" || o.type === "gatehouse" || o.type === "tower") && o.x >= minX - 0.5 && o.x <= maxX + 0.5 && o.z >= minZ - 0.5 && o.z <= maxZ + 0.5);
+        
+        const dimX = Math.max(1, maxX - minX + 1);
+        const dimZ = Math.max(1, maxZ - minZ + 1);
+        let allOverlaps = [];
+        if (wallDrawMode === "gatehouse") {
+            allOverlaps = entities.filter(o => {
+                if (!(o.type === "wall_column" || o.type === "wall_ramp" || o.type === "gatehouse" || o.type === "tower")) return false;
+                if (o.type === "tower" && o.footprint) {
+                    return o.footprint.some(f => f.x >= minX - 0.5 && f.x <= maxX + 0.5 && f.z >= minZ - 0.5 && f.z <= maxZ + 0.5);
+                }
+                return o.x >= minX - 0.5 && o.x <= maxX + 0.5 && o.z >= minZ - 0.5 && o.z <= maxZ + 0.5;
+            });
+        } else if (wallDrawMode === "tower") {
+            const cx = minX + dimX/2 - 0.5;
+            const cz = minZ + dimZ/2 - 0.5;
+            const identicalTower = entities.find(o => o.type === "tower" && Math.abs(o.x - cx) < 0.1 && Math.abs(o.z - cz) < 0.1 && Math.abs(o.dimX - dimX) < 0.1);
+            if (identicalTower) {
+                showStatusLog(`Cannot stack identical towers!`);
+                return;
+            }
+        }
+        
         if (isBlocked) {
             showStatusLog(`Cannot place ${wallDrawMode} over buildings!`);
             return;
         }
-        const dimX = Math.max(1, maxX - minX + 1);
-        const dimZ = Math.max(1, maxZ - minZ + 1);
         if (wallDrawMode === "tower") {
             totalCost = pts.length * (height + 2) * 2;
         } else {
@@ -11890,11 +12597,11 @@ function commitWallDraw(startPt, endPt) {
         plannedOverlaps.forEach(o => cancelPlannedBuilding(o.id));
         const e = createEntity(wallDrawMode === "tower" ? "tower" : "gatehouse", "red", cx, cz, true);
         e.material = material;
-        e.armor = material === "wood" ? 5 : 9;
+        e.armor = material === "wood" ? 4 : 9;
         e.resourcesNeededTotal = totalCost;
         e.escrow = 0;
         if (builtOverlaps.length > 0) {
-            e.replacesEntityIds = builtOverlaps.map(o => o.id);
+            e.replacesEntityIds = builtOverlaps.filter(o => o.type !== 'tower').map(o => o.id);
         }
         e.dimX = dimX;
         e.dimY = wallDrawMode === "tower" ? height + 2 : height;
@@ -11904,6 +12611,19 @@ function commitWallDraw(startPt, endPt) {
             e.radius = (dimX - 1) / 2;
             e.footprint = pts.map(p => ({ x: p.x, z: p.z, isCren: p.isCren }));
             e.maxHp = pts.length * e.height * 100;
+            e.childTiles = [];
+            pts.forEach(p => {
+                const child = createEntity("tower_tile", "red", p.x, p.z, true);
+                child.parentId = e.id;
+                child.material = material;
+                child.dimX = 1;
+                child.dimY = e.height;
+                child.dimZ = 1;
+                child.height = e.height;
+                child.maxHealth = e.maxHp;
+                child.health = e.maxHp;
+                e.childTiles.push(child.id);
+            });
         } else {
             e.isOpen = true;
             e.maxHp = dimX * height * dimZ * 50;
@@ -11975,7 +12695,7 @@ function commitWallDraw(startPt, endPt) {
             showStatusLog("Missing Wood! Required: " + totalCost);
             return;
         }
-        const blockingBuildings = entities.filter(o => BUILDING_TYPES[o.type] && o.type !== "keep" && o.type !== "wall_column" && o.type !== "wall_ramp" && o.type !== "gatehouse");
+        const blockingBuildings = entities.filter(o => BUILDING_TYPES[o.type] && o.type !== "keep" && o.type !== "wall_column" && o.type !== "wall_ramp" && o.type !== "gatehouse" && o.type !== "tower");
         pts.forEach(p => {
             const blockingBuilding = blockingBuildings.find(o => {
                 if (o.type === "tower" && o.footprint) {
@@ -11986,7 +12706,16 @@ function commitWallDraw(startPt, endPt) {
                 return p.x >= o.x - hw && p.x <= o.x + hw && p.z >= o.z - hd && p.z <= o.z + hd;
             });
             if (blockingBuilding) return;
-            const oldWall = entities.find(o => o.type === "wall_column" && !o.isPlanned && o.x === p.x && o.z === p.z);
+            const oldWall = entities.find(o => {
+                if (o.isPlanned) return false;
+                if (o.type === "wall_column" || o.type === "gatehouse") {
+                    return o.x === p.x && o.z === p.z;
+                }
+                if (o.type === "tower" && o.footprint) {
+                    return o.footprint.some(f => Math.abs(f.x - p.x) < 0.5 && Math.abs(f.z - p.z) < 0.5);
+                }
+                return false;
+            });
             let exactRoofY = p.exactRoofY;
             let actualH = p.actualH;
             let isBlockRamp = false;
@@ -12008,7 +12737,7 @@ function commitWallDraw(startPt, endPt) {
             e.isCrenulated = p.isCren;
             e.resourcesNeededTotal = wallCost;
             e.escrow = 0;
-            if (oldWall) e.replacesEntityId = oldWall.id;
+            if (oldWall && oldWall.type === 'wall_column') e.replacesEntityId = oldWall.id;
             if (isBlockRamp) {
                 e.height = actualH <= 0 ? 0 : Math.max(1, Math.round(actualH));
                 e.exactHeight = actualH;
@@ -12028,7 +12757,7 @@ function commitWallDraw(startPt, endPt) {
             e.maxHp = Math.max(100, e.height * 100);
             e.maxHealth = e.maxHp;
             e.health = 1;
-            e.armor = material === "wood" ? 5 : 9;
+            e.armor = material === "wood" ? 4 : 9;
             scene.remove(e.mesh);
             e.mesh = buildEntityMesh(e);
             e.mesh.position.set(e.x, e.y, e.z);
@@ -12100,3 +12829,5 @@ function updateDefenses(deltaTime) {
         }
     });
 }
+
+
